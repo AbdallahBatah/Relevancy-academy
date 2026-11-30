@@ -1,13 +1,37 @@
-run = "node server.js"
+run = "PORT=5000 node server.js"
 entrypoint = "server.js"
-modules = ["web"]
+modules = ["web", "nodejs-24"]
 
 [deployment]
-run = ["node", "server.js"]
+run = ["sh", "-c", "PORT=5000 node server.js"]
 
 [[ports]]
-localPort = 3000
+localPort = 5000
 externalPort = 80
 
 [nix]
 channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=5000 node server.js"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
