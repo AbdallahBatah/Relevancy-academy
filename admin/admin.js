@@ -217,6 +217,7 @@
       { title: 'Google Premier Partner band', fields: [{ k: 'partnerHeading', label: 'Heading' }, { k: 'partnerText', label: 'Text', type: 'textarea', rows: 3 }] },
       { title: 'Client logo strip', fields: [{ k: 'clientsHeading', label: 'Heading' }, { k: 'clientsLead', label: 'Intro' }] },
       { title: 'Closing call to action', fields: [{ k: 'ctaHeading', label: 'Heading' }, { k: 'ctaText', label: 'Text', type: 'textarea', rows: 2 }] },
+      { title: 'Mega menu', note: 'The menu lists published courses and trainers automatically. These texts fill its side panels.', fields: [{ k: 'megaCoursesTitle', label: 'Courses menu: side title' }, { k: 'megaCoursesText', label: 'Courses menu: side text', type: 'textarea', rows: 2 }, { k: 'megaAboutText', label: 'About menu: side text', type: 'textarea', rows: 2 }] },
       { title: 'FAQ side panel', fields: [{ k: 'faqIntro', label: 'Default intro under FAQ headings' }, { k: 'faqAskTitle', label: 'Box title' }, { k: 'faqAskText', label: 'Box text' }, { k: 'trainersSectionLead', label: 'Intro above trainers on course pages', type: 'textarea', rows: 2 }] }] }
   };
   var SETTINGS = [

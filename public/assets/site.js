@@ -136,3 +136,31 @@ var ACADEMY_WHATSAPP = SITE.whatsapp || "";
   // safety net: never leave content hidden
   setTimeout(function () { Array.prototype.forEach.call(items, function (el) { el.classList.add("in"); }); }, 2500);
 })();
+
+/* Mega menu: opens on hover and keyboard focus (CSS) and on click or tap (here) */
+(function () {
+  var groups = document.querySelectorAll(".has-mega");
+  function closeAll(except) {
+    Array.prototype.forEach.call(groups, function (g) {
+      if (g === except) return;
+      g.classList.remove("open");
+      g.querySelector(".nav-btn").setAttribute("aria-expanded", "false");
+    });
+  }
+  Array.prototype.forEach.call(groups, function (g) {
+    var btn = g.querySelector(".nav-btn");
+    btn.addEventListener("click", function () {
+      var open = g.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      closeAll(g);
+      if (!open) btn.blur();
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest(".has-mega")) closeAll(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var active = document.activeElement;
+    closeAll();
+    if (active && active.closest && active.closest(".has-mega")) active.closest(".has-mega").querySelector(".nav-btn").blur();
+  });
+})();
