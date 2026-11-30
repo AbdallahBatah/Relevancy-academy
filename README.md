@@ -83,21 +83,21 @@ tests/smoke.js     automated checks (npm test)
 - **Arabic (RTL)**: every page also exists under `/ar/...` with the same address (for example `/ar/courses/agentic-ai-automation`). English is the default language. Pages carry `hreflang` links, the sitemap lists both languages and `llms.txt` has an Arabic section. Arabic pages use the Tajawal font.
 - **Editing Arabic**: Admin > **Arabic (العربية)**. Pages, courses, trainers, company texts and interface texts (menus, buttons, forms) each have an Arabic editor. Anything left empty falls back to English. The admin panel itself stays in English. Arabic content is stored in `pages_ar`, `courses_ar`, `trainers_ar`, `settings_ar` and `strings`.
 - **WhatsApp button**: floating button on every page. The number is Settings > Contact details > WhatsApp number. Switch it off under Settings > Chat assistant and WhatsApp.
-- **Chat assistant** (`lib/chat.js`, `POST /api/chat`): answers visitors in English and Arabic from the site's own content (courses, modules, FAQs, trainers, contact details), so it updates as soon as content is saved. It does not call any external AI service and cannot answer beyond what the site says; unknown questions are handed to WhatsApp and the contact page. Its wording is under Arabic > Interface texts (`chat_*`, `chip_*`).
+- **Chat assistant** (`lib/chat.js`, `POST /api/chat`): answers visitors in English and Arabic using the academy's courses, modules, FAQs, trainers and contact details. Its built-in search is the fallback; when Gemini or Claude is configured below, the matching content is sent to the AI provider to draft the answer. Unknown questions are handed to WhatsApp and the contact page. Its wording is under Arabic > Interface texts (`chat_*`, `chip_*`).
 
-## AI chat assistant (Claude)
+## AI chat assistant (Gemini)
 
 The assistant has two modes and picks one automatically:
 
-1. **AI mode**: when the secret `ANTHROPIC_API_KEY` is set, each question is answered by Claude. The server first finds the passages of the website that match the question (course details, modules, FAQs, trainers, contact details, in the visitor's language) and sends only those to the model, with instructions to answer from them alone, never invent prices or dates, refuse unrelated requests and hand unknown questions to WhatsApp or the contact page.
+1. **AI mode**: when the secret `GEMINI_API_KEY` is set, each question is answered by Gemini (default model `gemini-4-hydrogen`). The server first finds the passages of the website that match the question (course details, modules, FAQs, trainers, contact details, in the visitor's language) and sends only those, along with the question and recent chat history, to Gemini. The model is instructed to answer only from those passages, never invent prices or dates, refuse unrelated requests and hand unknown questions to WhatsApp or the contact page. If both Gemini and Anthropic keys are configured, Gemini is used.
 2. **Site search** (no key, AI switched off, daily limit reached, or the AI service fails): the built-in search answers, so the chat keeps working.
 
-Connect it on Replit:
+Connect Gemini on Replit:
 
-1. Create an API key at https://console.anthropic.com (billing must be active on the account).
-2. In the Repl open **Tools > Secrets** and add `ANTHROPIC_API_KEY` with the key as its value. Never put the key in the code or in the CMS.
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/api-keys).
+2. In the Repl open **Tools > Secrets** and add `GEMINI_API_KEY` with the key as its value. Never put the key in the code or in the CMS.
 3. Restart the app (or redeploy). Admin > Dashboard > Site status shows `Chat assistant: AI answers (model)` when it is active.
 
-Optional secrets: `CHAT_MODEL` (default `claude-haiku-5-5`; if the API rejects the model id, set this to a current model id from the Anthropic console), `CHAT_DAILY_LIMIT` (AI answers per day before falling back to site search, default 1500).
+Optional variables: `GEMINI_MODEL` (default `gemini-4-hydrogen`), `CHAT_DAILY_LIMIT` (AI answers per day before falling back to site search, default 1500). Existing Claude support remains available with `ANTHROPIC_API_KEY` and optional `CHAT_MODEL` when no Gemini key is configured.
 
-Controls in Admin > Settings > Chat assistant and WhatsApp: switch the chat or AI mode off, and add extra instructions for the AI (tone, what to suggest). Cost protection: 20 AI answers per visitor per 10 minutes, the daily limit above, questions capped at 400 characters and answers at 600 tokens. Questions are sent to Anthropic for answering and are not stored by this app.
+Controls in Admin > Settings > Chat assistant and WhatsApp: switch the chat or AI mode off, and add extra instructions for the AI (tone, what to suggest). Cost protection: 20 AI answers per visitor per 10 minutes, the daily limit above, questions capped at 400 characters and answers at 600 tokens. Questions and matching site content are sent to the selected AI provider for answering; this app does not store chat questions.

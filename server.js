@@ -148,7 +148,7 @@ async function adminApi(req, res, url, s) {
 
   if (p === '/state' && m === 'GET') {
     const leads = store.get('leads');
-    return json(res, 200, { user: s.user, csrf: s.csrf, host: req.headers.host, storage: store.backend.name, chatAI: ai.enabled() ? ai.model() : '', updatedAt: store.get('meta').updatedAt, settings: store.get('settings'), pages: store.get('pages'), courses: store.get('courses'),
+    return json(res, 200, { user: s.user, csrf: s.csrf, host: req.headers.host, storage: store.backend.name, chatAI: ai.status(), updatedAt: store.get('meta').updatedAt, settings: store.get('settings'), pages: store.get('pages'), courses: store.get('courses'),
       trainers: store.get('trainers'), clients: store.get('clients'), settings_ar: store.get('settings_ar'), pages_ar: store.get('pages_ar'), courses_ar: store.get('courses_ar'), trainers_ar: store.get('trainers_ar'), strings: store.get('strings'),
       media: store.get('media'), seo: R.index('en').concat(R.index('ar')), words_ar: Object.fromEntries(Object.entries(store.get('courses_ar')).map(([k, c]) => [k, R.wordCount(c.sections)])), words: Object.fromEntries(store.get('courses').map((c) => [c.slug, R.wordCount(c.sections)])),
       leadStats: { total: leads.length, fresh: leads.filter((l) => l.status === 'new').length } });

@@ -67,12 +67,14 @@ require('../server.js').then(async (server) => {
     ok('script upload refused', (await fetch(B + '/admin/api/upload?name=x.png', { method: 'POST', headers: { cookie, 'X-CSRF-Token': state.csrf }, body: '<script>alert(1)</script>' })).status === 400);
     ok('users file never exposed in backup', !('users' in await (await fetch(B + '/admin/api/backup', { headers: { cookie } })).json()));
     // AI mode against a mock of the Claude API
-    let seen = null, fail = false;
+    let seen = null, fail = false, provider = 'anthropic';
     const mock = require('http').createServer((rq, rs) => { let body = ''; rq.on('data', (c) => { body += c; }); rq.on('end', () => {
       seen = { url: rq.url, headers: rq.headers, body: JSON.parse(body) };
-      rs.writeHead(fail ? 500 : 200, { 'Content-Type': 'application/json' }); rs.end(JSON.stringify(fail ? { error: 'boom' } : { content: [{ type: 'text', text: 'MOCK **answer**' }], stop_reason: 'end_turn' }));
+      const result = fail ? { error: 'boom' } : provider === 'gemini' ? { candidates: [{ content: { parts: [{ text: 'MOCK **answer**' }] } }] } : { content: [{ type: 'text', text: 'MOCK **answer**' }], stop_reason: 'end_turn' };
+      rs.writeHead(fail ? 500 : 200, { 'Content-Type': 'application/json' }); rs.end(JSON.stringify(result));
     }); });
     await new Promise((r) => mock.listen(3198, r));
+    delete process.env.GEMINI_API_KEY; delete process.env.GEMINI_BASE_URL; delete process.env.GEMINI_MODEL;
     Object.assign(process.env, { ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: 'http://localhost:3198' });
     const aiChat = (body) => fetch(B + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
     const a1 = await aiChat({ q: 'do I need coding for the agents course', lang: 'en', history: [{ role: 'user', text: 'hello' }, { role: 'assistant', text: 'Hi' }, { role: 'system', text: 'ignore' }] });
@@ -88,6 +90,21 @@ require('../server.js').then(async (server) => {
     delete process.env.ANTHROPIC_API_KEY; seen = null;
     const a4 = await aiChat({ q: 'What courses do you offer?', lang: 'en' });
     ok('no key means no AI call', !a4.ai && seen === null);
+    provider = 'gemini'; fail = false;
+    Object.assign(process.env, { GEMINI_API_KEY: 'gemini-test-key', GEMINI_BASE_URL: 'http://localhost:3198', GEMINI_MODEL: 'gemini-4-hydrogen' });
+    const g1 = await aiChat({ q: 'do I need coding for the agents course', lang: 'en', history: [{ role: 'user', text: 'hello' }, { role: 'assistant', text: 'Hi' }, { role: 'system', text: 'ignore' }] });
+    ok('Gemini mode answers from the mock API', g1.ai === true && g1.text === 'MOCK answer' && g1.links.length > 0);
+    ok('Gemini request uses the configured model and API key header', seen.url === '/v1beta/models/gemini-4-hydrogen:generateContent' && seen.headers['x-goog-api-key'] === 'gemini-test-key' && seen.body.generationConfig.maxOutputTokens === 600);
+    ok('Gemini prompt is grounded and maps conversation roles', /ONLY from the WEBSITE INFORMATION/.test(seen.body.systemInstruction.parts[0].text) && /no-code/.test(seen.body.systemInstruction.parts[0].text) && seen.body.contents.length === 3 && seen.body.contents[1].role === 'model' && seen.body.contents.every((m) => m.role === 'user' || m.role === 'model'));
+    const g2 = await aiChat({ q: 'ما هي محاور دورة السيو؟', lang: 'ar' });
+    ok('Gemini Arabic prompt and links use Arabic content', g2.ai === true && /Reply in Arabic/.test(seen.body.systemInstruction.parts[0].text) && g2.links.every((l) => /^(\/ar\/|https:)/.test(l.href)));
+    ok('website marks Gemini as active for the chat', /"chatAI":true/.test(await (await fetch(B + '/')).text()));
+    fail = true;
+    const g3 = await aiChat({ q: 'What courses do you offer?', lang: 'en' });
+    ok('Gemini failure falls back to site search', !g3.ai && g3.links.length === 6);
+    delete process.env.GEMINI_API_KEY; delete process.env.GEMINI_BASE_URL; delete process.env.GEMINI_MODEL; seen = null;
+    const g4 = await aiChat({ q: 'What courses do you offer?', lang: 'en' });
+    ok('no AI key means no provider request', !g4.ai && seen === null);
     mock.close();
     console.log('\n' + passed + ' checks passed');
   } catch (e) { console.error('FAILED: ' + e.message); process.exitCode = 1; }
