@@ -89,7 +89,7 @@ tests/smoke.js     automated checks (npm test)
 
 The assistant has two modes and picks one automatically:
 
-1. **AI mode**: when the secret `GEMINI_API_KEY` is set, each question is answered by Gemini (default model `gemini-4-hydrogen`). The server first finds the passages of the website that match the question (course details, modules, FAQs, trainers, contact details, in the visitor's language) and sends only those, along with the question and recent chat history, to Gemini. The model is instructed to answer only from those passages, never invent prices or dates, refuse unrelated requests and hand unknown questions to WhatsApp or the contact page. If both Gemini and Anthropic keys are configured, Gemini is used.
+1. **AI mode**: when the secret `GEMINI_API_KEY` is set, each question is answered by Gemini (default model `gemini-3.8-flash`). The server first finds the passages of the website that match the question (course details, modules, FAQs, trainers, contact details, in the visitor's language) and sends only those, along with the question and recent chat history, to Gemini. The model is instructed to answer only from those passages, never invent prices or dates, refuse unrelated requests and hand unknown questions to WhatsApp or the contact page. If both Gemini and Anthropic keys are configured, Gemini is used.
 2. **Site search** (no key, AI switched off, daily limit reached, or the AI service fails): the built-in search answers, so the chat keeps working.
 
 Connect Gemini on Replit:
@@ -98,6 +98,6 @@ Connect Gemini on Replit:
 2. In the Repl open **Tools > Secrets** and add `GEMINI_API_KEY` with the key as its value. Never put the key in the code or in the CMS.
 3. Restart the app (or redeploy). Admin > Dashboard > Site status shows `Chat assistant: AI answers (model)` when it is active.
 
-Optional variables: `GEMINI_MODEL` (default `gemini-4-hydrogen`), `CHAT_DAILY_LIMIT` (AI answers per day before falling back to site search, default 1500). Existing Claude support remains available with `ANTHROPIC_API_KEY` and optional `CHAT_MODEL` when no Gemini key is configured.
+Optional variables: `GEMINI_MODEL` (default `gemini-3.8-flash`), `CHAT_DAILY_LIMIT` (AI answers per day before falling back to site search, default 1500). Existing Claude support remains available with `ANTHROPIC_API_KEY` and optional `CHAT_MODEL` when no Gemini key is configured.
 
-Controls in Admin > Settings > Chat assistant and WhatsApp: switch the chat or AI mode off, and add extra instructions for the AI (tone, what to suggest). Cost protection: 20 AI answers per visitor per 10 minutes, the daily limit above, questions capped at 400 characters and answers at 600 tokens. Questions and matching site content are sent to the selected AI provider for answering; this app does not store chat questions.
+Controls in Admin > Settings > Chat assistant and WhatsApp: switch the chat or AI mode off, and add extra instructions for the AI (tone, what to suggest). Cost protection: 20 AI answers per visitor per 10 minutes, the daily limit above, questions capped at 400 characters and answers at 600 tokens. Questions and matching site content are sent to the selected AI provider for answering; this app does not store chat questions. Google's published Gemini model information says free-tier prompts may be used to improve its products, while paid-tier prompts are not; check the current Google AI Studio terms for your account before using sensitive content.

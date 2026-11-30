@@ -15,7 +15,7 @@ On first start, the workflow console prints a setup code. Open `/admin`, enter t
 
 The existing app chooses its storage backend automatically: Replit Key-Value storage if available, otherwise JSON files and uploads in `data/` (ignored by Git). The startup console reports the selected backend. Do not change the storage backend without explicitly arranging data migration.
 
-The preview can run without external services or additional secrets. Without a Gemini API key, chat uses the existing built-in site search. To enable Gemini, add `GEMINI_API_KEY` in Replit Secrets and restart the workflow. The default model is `gemini-4-hydrogen`; set `GEMINI_MODEL` only if you want another supported model. Chat questions and matching academy content are sent to Google for AI answers. Existing Claude support remains available when only `ANTHROPIC_API_KEY` is configured.
+The preview can run without external services or additional secrets. Without a Gemini API key, chat uses the existing built-in site search. To enable Gemini, add `GEMINI_API_KEY` in Replit Secrets and restart the workflow. The default model is `gemini-3.8-flash`; set `GEMINI_MODEL` only if you want another supported model. Chat questions and matching academy content are sent to Google for AI answers. Existing Claude support remains available when only `ANTHROPIC_API_KEY` is configured.
 
 Running the preview is not publishing. Before publishing, confirm durable production storage and verify that content, leads, accounts, and uploads survive a redeploy. Do not rely on local `data/` files for a published deployment.
 

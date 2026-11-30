@@ -318,7 +318,7 @@ var T = SITE.t || {};
       var wait = el("div", "msg bot wait", "…"); log.appendChild(wait); scroll();
       fetch(chatUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q, lang: lang, path: location.pathname, history: history.slice(-6) }) })
         .then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); })
-        .then(function (r) { wait.remove(); say("bot", r.text, r.links, r.chips); history.push({ role: "user", text: q }, { role: "assistant", text: String(r.text || "") }); })
+        .then(function (r) { wait.remove(); var answer = String(r.text || ""); if (SITE.chatAI && r.ai !== true && T.chat_fallback) answer = T.chat_fallback + "\n\n" + answer; say("bot", answer, r.links, r.chips); history.push({ role: "user", text: q }, { role: "assistant", text: String(r.text || "") }); })
         .catch(function () { wait.remove(); say("bot", T.chat_error, wa ? [{ label: "WhatsApp", href: "https://wa.me/" + wa }] : []); })
         .then(function () { busy = false; });
     }
