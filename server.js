@@ -9,6 +9,7 @@ const zlib = require('zlib');
 const store = require('./lib/store');
 const createRenderer = require('./lib/render');
 const createChat = require('./lib/chat');
+const ai = require('./lib/ai');
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -147,7 +148,7 @@ async function adminApi(req, res, url, s) {
 
   if (p === '/state' && m === 'GET') {
     const leads = store.get('leads');
-    return json(res, 200, { user: s.user, csrf: s.csrf, host: req.headers.host, storage: store.backend.name, updatedAt: store.get('meta').updatedAt, settings: store.get('settings'), pages: store.get('pages'), courses: store.get('courses'),
+    return json(res, 200, { user: s.user, csrf: s.csrf, host: req.headers.host, storage: store.backend.name, chatAI: ai.enabled() ? ai.model() : '', updatedAt: store.get('meta').updatedAt, settings: store.get('settings'), pages: store.get('pages'), courses: store.get('courses'),
       trainers: store.get('trainers'), clients: store.get('clients'), settings_ar: store.get('settings_ar'), pages_ar: store.get('pages_ar'), courses_ar: store.get('courses_ar'), trainers_ar: store.get('trainers_ar'), strings: store.get('strings'),
       media: store.get('media'), seo: R.index('en').concat(R.index('ar')), words_ar: Object.fromEntries(Object.entries(store.get('courses_ar')).map(([k, c]) => [k, R.wordCount(c.sections)])), words: Object.fromEntries(store.get('courses').map((c) => [c.slug, R.wordCount(c.sections)])),
       leadStats: { total: leads.length, fresh: leads.filter((l) => l.status === 'new').length } });
@@ -249,8 +250,17 @@ async function handle(req, res) {
   if (p === '/api/chat' && m === 'POST') {
     if (store.get('settings').chatEnabled === false) return json(res, 404, { error: 'Not found' });
     if (limited('chat:' + ip(req), 40, 600000) || limited('chat:all', 3000, 600000)) return json(res, 429, { error: 'Too many requests. Try again later.' });
-    const b = await readJson(req, 4000);
-    return json(res, 200, chat.reply({ q: typeof b.q === 'string' ? b.q : '', lang: b.lang, path: typeof b.path === 'string' ? b.path.slice(0, 200) : '', stamp: store.get('meta').updatedAt }));
+    const b = await readJson(req, 12000);
+    const input = { q: typeof b.q === 'string' ? b.q.slice(0, 400) : '', lang: b.lang === 'ar' ? 'ar' : 'en', path: typeof b.path === 'string' ? b.path.slice(0, 200) : '', stamp: store.get('meta').updatedAt };
+    const basic = chat.reply(input);
+    // AI mode: Claude answers from the matching passages of the site; any failure falls back to the site search
+    if (ai.enabled() && store.get('settings').chatAI !== false && input.q.trim() && !limited('chat-ai:' + ip(req), 20, 600000)) {
+      const history = (Array.isArray(b.history) ? b.history : []).slice(-6).filter((x) => x && (x.role === 'user' || x.role === 'assistant') && typeof x.text === 'string' && x.text.trim()).map((x) => ({ role: x.role, text: x.text.slice(0, 700) }));
+      const ctx = chat.reply(Object.assign({ context: true }, input));
+      const text = ctx && await ai.answer({ ctx, lang: input.lang, question: input.q, history, extra: String(ctx.extra || '').slice(0, 1500) });
+      if (text) return json(res, 200, { text, links: ctx.links, chips: ctx.chips, ai: true });
+    }
+    return json(res, 200, basic);
   }
 
   if (p === '/admin' || p.startsWith('/admin/')) {

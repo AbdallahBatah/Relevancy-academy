@@ -27,5 +27,7 @@
  "webhookUrl": "",
  "noindex": false,
  "chatEnabled": true,
- "whatsappButton": true
+ "whatsappButton": true,
+ "chatAI": true,
+ "chatInstructions": ""
 }

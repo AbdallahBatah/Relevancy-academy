@@ -84,3 +84,20 @@ tests/smoke.js     automated checks (npm test)
 - **Editing Arabic**: Admin > **Arabic (العربية)**. Pages, courses, trainers, company texts and interface texts (menus, buttons, forms) each have an Arabic editor. Anything left empty falls back to English. The admin panel itself stays in English. Arabic content is stored in `pages_ar`, `courses_ar`, `trainers_ar`, `settings_ar` and `strings`.
 - **WhatsApp button**: floating button on every page. The number is Settings > Contact details > WhatsApp number. Switch it off under Settings > Chat assistant and WhatsApp.
 - **Chat assistant** (`lib/chat.js`, `POST /api/chat`): answers visitors in English and Arabic from the site's own content (courses, modules, FAQs, trainers, contact details), so it updates as soon as content is saved. It does not call any external AI service and cannot answer beyond what the site says; unknown questions are handed to WhatsApp and the contact page. Its wording is under Arabic > Interface texts (`chat_*`, `chip_*`).
+
+## AI chat assistant (Claude)
+
+The assistant has two modes and picks one automatically:
+
+1. **AI mode**: when the secret `ANTHROPIC_API_KEY` is set, each question is answered by Claude. The server first finds the passages of the website that match the question (course details, modules, FAQs, trainers, contact details, in the visitor's language) and sends only those to the model, with instructions to answer from them alone, never invent prices or dates, refuse unrelated requests and hand unknown questions to WhatsApp or the contact page.
+2. **Site search** (no key, AI switched off, daily limit reached, or the AI service fails): the built-in search answers, so the chat keeps working.
+
+Connect it on Replit:
+
+1. Create an API key at https://console.anthropic.com (billing must be active on the account).
+2. In the Repl open **Tools > Secrets** and add `ANTHROPIC_API_KEY` with the key as its value. Never put the key in the code or in the CMS.
+3. Restart the app (or redeploy). Admin > Dashboard > Site status shows `Chat assistant: AI answers (model)` when it is active.
+
+Optional secrets: `CHAT_MODEL` (default `claude-haiku-5-5`; if the API rejects the model id, set this to a current model id from the Anthropic console), `CHAT_DAILY_LIMIT` (AI answers per day before falling back to site search, default 1500).
+
+Controls in Admin > Settings > Chat assistant and WhatsApp: switch the chat or AI mode off, and add extra instructions for the AI (tone, what to suggest). Cost protection: 20 AI answers per visitor per 10 minutes, the daily limit above, questions capped at 400 characters and answers at 600 tokens. Questions are sent to Anthropic for answering and are not stored by this app.

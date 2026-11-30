@@ -149,7 +149,7 @@
   "fact_includes": "Includes",
   "fact_cert": "Certificate",
   "chat_title": "Academy assistant",
-  "chat_sub": "Answers from our course pages",
+  "chat_sub": "Ask about courses, trainers and registration",
   "chat_open": "Ask a question",
   "chat_close": "Close chat",
   "chat_greeting": "Hello. I can answer questions about our courses, trainers, registration and how to reach us. What would you like to know?",
@@ -171,7 +171,8 @@
   "chip_contact": "How can I contact you?",
   "wa_label": "Chat with us on WhatsApp",
   "wa_text": "Hello, I have a question about Relevancy Academy courses.",
-  "whatsapp": "WhatsApp"
+  "whatsapp": "WhatsApp",
+  "chat_note_ai": "AI assistant. It answers from this website and can make mistakes, so please confirm important details with our team."
  },
  "ar": {
   "brand_suffix": "الأكاديمية",
@@ -323,7 +324,7 @@
   "fact_includes": "يشمل",
   "fact_cert": "الشهادة",
   "chat_title": "مساعد الأكاديمية",
-  "chat_sub": "إجابات من صفحات دوراتنا",
+  "chat_sub": "اسأل عن الدورات والمدربين والتسجيل",
   "chat_open": "اسأل سؤالاً",
   "chat_close": "إغلاق المحادثة",
   "chat_greeting": "أهلاً بك. أستطيع الإجابة عن أسئلتك حول الدورات والمدربين والتسجيل وطرق التواصل معنا. بماذا أساعدك؟",
@@ -345,6 +346,7 @@
   "chip_contact": "كيف أتواصل معكم؟",
   "wa_label": "تواصل معنا عبر واتساب",
   "wa_text": "مرحباً، لدي استفسار عن دورات أكاديمية ريليفنسي.",
-  "whatsapp": "واتساب"
+  "whatsapp": "واتساب",
+  "chat_note_ai": "مساعد يعمل بالذكاء الاصطناعي. يجيب من محتوى هذا الموقع وقد يخطئ، لذا يُرجى تأكيد التفاصيل المهمة مع فريقنا."
  }
 }

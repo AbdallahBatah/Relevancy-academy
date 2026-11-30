@@ -292,8 +292,8 @@ var T = SITE.t || {};
     var form = el("form", "chat-form"), input = el("input"), send = el("button", "btn", T.chat_send);
     input.type = "text"; input.maxLength = 300; input.placeholder = T.chat_placeholder || ""; input.setAttribute("aria-label", T.chat_placeholder || ""); input.autocomplete = "off";
     send.type = "submit"; form.appendChild(input); form.appendChild(send);
-    panel.appendChild(head); panel.appendChild(log); panel.appendChild(form); panel.appendChild(el("p", "chat-note", T.chat_note));
-    var started = false, busy = false;
+    panel.appendChild(head); panel.appendChild(log); panel.appendChild(form); panel.appendChild(el("p", "chat-note", SITE.chatAI && T.chat_note_ai ? T.chat_note_ai : T.chat_note));
+    var started = false, busy = false, history = [];
     function scroll() { log.scrollTop = log.scrollHeight; }
     function say(who, text, links, chips) {
       var m = el("div", "msg " + who);
@@ -316,9 +316,9 @@ var T = SITE.t || {};
       q = String(q || "").trim(); if (!q || busy) return;
       busy = true; say("me", q); input.value = "";
       var wait = el("div", "msg bot wait", "…"); log.appendChild(wait); scroll();
-      fetch(chatUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q, lang: lang, path: location.pathname }) })
+      fetch(chatUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: q, lang: lang, path: location.pathname, history: history.slice(-6) }) })
         .then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); })
-        .then(function (r) { wait.remove(); say("bot", r.text, r.links, r.chips); })
+        .then(function (r) { wait.remove(); say("bot", r.text, r.links, r.chips); history.push({ role: "user", text: q }, { role: "assistant", text: String(r.text || "") }); })
         .catch(function () { wait.remove(); say("bot", T.chat_error, wa ? [{ label: "WhatsApp", href: "https://wa.me/" + wa }] : []); })
         .then(function () { busy = false; });
     }
