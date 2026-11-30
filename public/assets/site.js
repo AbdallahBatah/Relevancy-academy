@@ -164,3 +164,103 @@ var ACADEMY_WHATSAPP = SITE.whatsapp || "";
     if (active && active.closest && active.closest(".has-mega")) active.closest(".has-mega").querySelector(".nav-btn").blur();
   });
 })();
+
+/* Animated background: drifting nodes, links between near neighbours, and signals travelling along links.
+   One fixed layer sits behind the light sections; each dark section gets its own light-coloured layer. */
+(function () {
+  var base = document.getElementById("net");
+  if (!base || !base.getContext) return;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5), mouse = null, nets = [], LINK = 150;
+  var LIGHT = { line: "112,118,152", lineA: .3, dot: "rgba(112,118,152,.6)", hot: "rgba(190,52,74,.75)", pulse: "rgba(214,66,90,.9)", touch: "166,38,57" };
+  var DARK = { line: "214,218,236", lineA: .26, dot: "rgba(214,218,236,.55)", hot: "rgba(236,114,132,.9)", pulse: "rgba(255,150,166,.95)", touch: "236,114,132" };
+
+  function Net(canvas, pal, fixed) {
+    var ctx = canvas.getContext("2d"), W = 0, H = 0, nodes = [], pulses = [], self = this;
+    this.visible = fixed;
+    this.setup = function () {
+      var r = fixed ? { width: window.innerWidth, height: window.innerHeight } : canvas.parentNode.getBoundingClientRect();
+      W = Math.round(r.width); H = Math.round(r.height);
+      canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(fixed ? 28 : 14, Math.min(105, Math.round(W * H / 15000)));
+      nodes = []; pulses = [];
+      for (var i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: 1.4 + Math.random() * 1.6, hot: i % 7 === 0 });
+    };
+    this.draw = function (move) {
+      var i, j, a, b, d, dx, dy, m = null;
+      if (mouse) { if (fixed) m = mouse; else { var box = canvas.getBoundingClientRect(); m = { x: mouse.x - box.left, y: mouse.y - box.top }; } }
+      ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        if (move) {
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < -20) a.x = W + 20; else if (a.x > W + 20) a.x = -20;
+          if (a.y < -20) a.y = H + 20; else if (a.y > H + 20) a.y = -20;
+        }
+        for (j = i + 1; j < nodes.length; j++) {
+          b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
+          if (d < LINK * LINK) {
+            d = Math.sqrt(d);
+            ctx.strokeStyle = "rgba(" + pal.line + "," + (pal.lineA * (1 - d / LINK)).toFixed(3) + ")";
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            if (move && pulses.length < 14 && Math.random() < .0009) pulses.push({ a: a, b: b, t: 0 });
+          }
+        }
+        if (m) {
+          dx = a.x - m.x; dy = a.y - m.y; d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 190) { ctx.strokeStyle = "rgba(" + pal.touch + "," + (.36 * (1 - d / 190)).toFixed(3) + ")"; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(m.x, m.y); ctx.stroke(); }
+        }
+      }
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i]; ctx.fillStyle = a.hot ? pal.hot : pal.dot;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.hot ? a.r + .6 : a.r, 0, 6.2832); ctx.fill();
+      }
+      for (i = pulses.length - 1; i >= 0; i--) {
+        var p = pulses[i]; p.t += .018;
+        if (p.t >= 1) { pulses.splice(i, 1); continue; }
+        ctx.fillStyle = pal.pulse;
+        ctx.beginPath(); ctx.arc(p.a.x + (p.b.x - p.a.x) * p.t, p.a.y + (p.b.y - p.a.y) * p.t, 2.4, 0, 6.2832); ctx.fill();
+      }
+    };
+    this.setup();
+  }
+
+  nets.push(new Net(base, LIGHT, true));
+  var seen = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target._net.visible = en.isIntersecting; });
+  }) : null;
+  Array.prototype.forEach.call(document.querySelectorAll(".sec-ink, .course-hero, .split-hero, .trainer-hero"), function (sec) {
+    var c = document.createElement("canvas"); c.className = "net-dark"; c.setAttribute("aria-hidden", "true");
+    sec.insertBefore(c, sec.firstChild);
+    var n = new Net(c, DARK, false); n.visible = !seen; sec._net = n; nets.push(n);
+    if (seen) seen.observe(sec);
+  });
+
+  var last = 0, running = !still;
+  function frame(t) {
+    if (!running) return;
+    requestAnimationFrame(frame);
+    if (t - last < 33) return;            // about 30 frames per second is enough for a slow drift
+    last = t;
+    nets.forEach(function (n) { if (n.visible) n.draw(true); });
+  }
+  var resizeTimer;
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { nets.forEach(function (n) { n.setup(); if (still) n.draw(false); }); }, 200); });
+  window.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", function () { mouse = null; });
+  document.addEventListener("visibilitychange", function () { running = !document.hidden && !still; if (running) requestAnimationFrame(frame); });
+  if (still) nets.forEach(function (n) { n.draw(false); }); else requestAnimationFrame(frame);
+})();
+
+/* Gentle entrance for headings and blocks as they scroll into view */
+(function () {
+  if (!document.body.classList.contains("has-net") || !("IntersectionObserver" in window)) return;
+  var items = document.querySelectorAll(".sec-head, .trio > div, .person, .faq-intro, .faq details, .th-stats > div, .cal-row, .steps > li, .shot, .side-box, .partner > *, .figures .wrap > div, .cta .wrap > *");
+  if (!items.length) return;
+  document.documentElement.classList.add("js");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  Array.prototype.forEach.call(items, function (el, i) { el.classList.add("reveal-soft"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+  setTimeout(function () { Array.prototype.forEach.call(items, function (el) { el.classList.add("in"); }); }, 3000);
+})();

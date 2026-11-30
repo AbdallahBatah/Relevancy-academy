@@ -95,7 +95,7 @@
   function field(spec, obj) {
     var k = spec.k, t = spec.type || 'text', wrap = h('div', { class: 'f' }), lab, inp, cnt;
     if (t === 'bool') {
-      inp = h('input', { type: 'checkbox' }); inp.checked = obj[k] !== false && !!obj[k] || (spec.def && obj[k] === undefined);
+      inp = h('input', { type: 'checkbox' }); inp.checked = obj[k] === undefined ? !!spec.def : !!obj[k];
       inp.addEventListener('change', function () { obj[k] = inp.checked; changed(); });
       wrap.appendChild(h('label', { class: 'check' }, inp, spec.label));
     } else if (t === 'list') {
@@ -226,6 +226,7 @@
       { k: 'address', label: 'Full address (as shown)' }, { k: 'street', label: 'Street address (for search engines)' }, { k: 'city', label: 'City' }, { k: 'countryCode', label: 'Country code (JO, SA, QA, AE…)' }] },
     { title: 'Countries served', fields: [{ k: 'countries', label: 'Countries (one per line)', type: 'textarea', rows: 4, help: 'Used in the registration form, structured data for search engines and llms.txt.' }] },
     { title: 'Brand images', fields: [{ k: 'logo', label: 'Logo', type: 'image' }, { k: 'logoWhite', label: 'Logo for dark backgrounds', type: 'image' }, { k: 'partnerBadge', label: 'Google Partner badge', type: 'image' }, { k: 'shareImage', label: 'Default social share image', type: 'image' }] },
+    { title: 'Design', fields: [{ k: 'animatedBackground', label: 'Animated network background and page motion', type: 'bool', def: true, help: 'Moving dots and connecting lines behind every page. Visitors who turn on "reduce motion" on their device see a still version.' }] },
     { title: 'Footer', fields: [{ k: 'footerAbout', label: 'Footer description', type: 'textarea', rows: 2 }, { k: 'copyright', label: 'Copyright line' }, { k: 'footerBase', label: 'Right-hand footer line' }] },
     { title: 'Leads', fields: [{ k: 'webhookUrl', label: 'Send every new lead to this webhook (optional)', help: 'Paste a Zapier, Make.com or CRM webhook address to forward leads to email, WhatsApp or a spreadsheet.' }] },
     { title: 'Search engines and AI', fields: [{ k: 'noindex', label: 'Hide the whole website from search engines (use while testing)', type: 'bool' }, { k: 'orgDescription', label: 'Organization description (structured data)', type: 'textarea', rows: 2 }, { k: 'certificate', label: 'Certificate awarded (structured data)' },
