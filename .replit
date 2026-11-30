@@ -1,5 +1,6 @@
 run = "node server.js"
 entrypoint = "server.js"
+modules = ["web"]
 
 [deployment]
 run = ["node", "server.js"]
@@ -7,3 +8,6 @@ run = ["node", "server.js"]
 [[ports]]
 localPort = 3000
 externalPort = 80
+
+[nix]
+channel = "stable-25_05"
