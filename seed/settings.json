@@ -7,7 +7,7 @@
  "countryCode": "JO",
  "email": "hello@relevancy.agency",
  "phone": "+962 7 9099 3224",
- "whatsapp": "962790993224",
+ "whatsapp": "962794993224",
  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Relevancy+Agency+The+Office+Queen+Misbah+Street+Amman",
  "agencyName": "Relevancy Agency",
  "agencyUrl": "https://relevancy.agency",
@@ -25,5 +25,7 @@
  "llmsFacts": "Formats: in person in Amman, online, hybrid, and on-site training for company teams in Jordan, Saudi Arabia, Qatar and the UAE\nApproach: 80% hands-on; participants work on real campaigns, tools and tasks from the first session\nCertificates: CPD UK accredited certificate of completion\nAudience: business owners, corporate teams, university students and school students\nStudents trained: 500,000+\nPrices and intake dates are not published on the site; they are sent on request after registration",
  "headHtml": "",
  "webhookUrl": "",
- "noindex": false
+ "noindex": false,
+ "chatEnabled": true,
+ "whatsappButton": true
 }

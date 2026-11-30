@@ -8,16 +8,18 @@ const crypto = require('crypto');
 const zlib = require('zlib');
 const store = require('./lib/store');
 const createRenderer = require('./lib/render');
+const createChat = require('./lib/chat');
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const ADMIN_DIR = path.join(__dirname, 'admin');
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.avif': 'image/avif', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
-const EDITABLE = ['settings', 'pages', 'courses', 'trainers', 'clients'];
+const EDITABLE = ['settings', 'pages', 'courses', 'trainers', 'clients', 'settings_ar', 'pages_ar', 'courses_ar', 'trainers_ar', 'strings'];
+const OBJECTS = ['settings', 'pages', 'settings_ar', 'pages_ar', 'courses_ar', 'trainers_ar', 'strings'];
 const LEGACY = { '/index.html': '/', '/courses.html': '/courses', '/about.html': '/about', '/trainers.html': '/trainers', '/clients.html': '/clients', '/training-calendar.html': '/training-calendar', '/register.html': '/register', '/contact.html': '/contact' };
 
-let R;
+let R, chat;
 const sessions = new Map();          // sid -> { user, csrf, expires }
 const hits = new Map();              // rate limiting: key -> [timestamps]
 let setupCode = null;
@@ -113,7 +115,7 @@ async function readForm(req) {
 
 /* ---------- validation of editable content ---------- */
 function clean(name, value) {
-  if (name === 'settings' || name === 'pages') {
+  if (OBJECTS.includes(name)) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw Object.assign(new Error('Expected an object'), { status: 400 });
     if (name === 'settings') {
       value.baseUrl = String(value.baseUrl || '').trim().replace(/\/+$/, '');
@@ -146,21 +148,22 @@ async function adminApi(req, res, url, s) {
   if (p === '/state' && m === 'GET') {
     const leads = store.get('leads');
     return json(res, 200, { user: s.user, csrf: s.csrf, host: req.headers.host, storage: store.backend.name, updatedAt: store.get('meta').updatedAt, settings: store.get('settings'), pages: store.get('pages'), courses: store.get('courses'),
-      trainers: store.get('trainers'), clients: store.get('clients'), media: store.get('media'), seo: R.index(), words: Object.fromEntries(store.get('courses').map((c) => [c.slug, R.wordCount(c.sections)])),
+      trainers: store.get('trainers'), clients: store.get('clients'), settings_ar: store.get('settings_ar'), pages_ar: store.get('pages_ar'), courses_ar: store.get('courses_ar'), trainers_ar: store.get('trainers_ar'), strings: store.get('strings'),
+      media: store.get('media'), seo: R.index('en').concat(R.index('ar')), words_ar: Object.fromEntries(Object.entries(store.get('courses_ar')).map(([k, c]) => [k, R.wordCount(c.sections)])), words: Object.fromEntries(store.get('courses').map((c) => [c.slug, R.wordCount(c.sections)])),
       leadStats: { total: leads.length, fresh: leads.filter((l) => l.status === 'new').length } });
   }
   const col = p.slice(1);
   if (EDITABLE.includes(col) && m === 'PUT') {
     await store.set(col, clean(col, await readJson(req)));
-    return json(res, 200, { ok: true, seo: R.index(), updatedAt: store.get('meta').updatedAt, words: Object.fromEntries(store.get('courses').map((c) => [c.slug, R.wordCount(c.sections)])), value: store.get(col) });
+    return json(res, 200, { ok: true, seo: R.index('en').concat(R.index('ar')), updatedAt: store.get('meta').updatedAt, words: Object.fromEntries(store.get('courses').map((c) => [c.slug, R.wordCount(c.sections)])), value: store.get(col) });
   }
   if (p === '/leads' && m === 'GET') return json(res, 200, { leads: store.get('leads') });
   if (p === '/leads.csv' && m === 'GET') {
     const leads = store.get('leads'), keys = [];
     leads.forEach((l) => Object.keys(l.fields || {}).forEach((k) => { if (!keys.includes(k)) keys.push(k); }));
     const q = (v) => { let t = String(v == null ? '' : v); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
-    const rows = [['received', 'type', 'status', 'page'].concat(keys, ['admin_notes']).map(q).join(',')]
-      .concat(leads.map((l) => [l.createdAt, l.type, l.status, l.page].concat(keys.map((k) => (l.fields || {})[k]), [l.notes]).map(q).join(',')));
+    const rows = [['received', 'type', 'status', 'language', 'page'].concat(keys, ['admin_notes']).map(q).join(',')]
+      .concat(leads.map((l) => [l.createdAt, l.type, l.status, l.lang || 'en', l.page].concat(keys.map((k) => (l.fields || {})[k]), [l.notes]).map(q).join(',')));
     return send(res, 200, '﻿' + rows.join('\r\n'), { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="relevancy-academy-leads.csv"', 'Cache-Control': 'no-store' });
   }
   const lead = p.match(/^\/leads\/([a-f0-9]+)$/);
@@ -221,7 +224,7 @@ async function createLead(req, res) {
   Object.keys(b).slice(0, 30).forEach((k) => { if (!k.startsWith('_') && k !== 'website' && k !== 'constructor' && k !== 'prototype' && typeof b[k] === 'string' && b[k].trim()) fields[String(k).slice(0, 40)] = b[k].trim().slice(0, 3000); });
   if (!fields.name || !(fields.email || fields.phone)) return json(res, 400, { error: 'Name and a contact detail are required.' });
   if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return json(res, 400, { error: 'The email address is not valid.' });
-  const lead = { id: rand(8), type: b._type === 'contact' ? 'contact' : 'register', status: 'new', createdAt: new Date().toISOString(), page: String(b._page || '').slice(0, 200), fields, notes: '' };
+  const lead = { id: rand(8), type: b._type === 'contact' ? 'contact' : 'register', status: 'new', createdAt: new Date().toISOString(), lang: b._lang === 'ar' ? 'ar' : 'en', page: String(b._page || '').slice(0, 200), fields, notes: '' };
   await store.set('leads', [lead].concat(store.get('leads')));
   const hook = store.get('settings').webhookUrl;
   if (hook) fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }).catch((e) => console.error('Lead webhook failed:', e.message));
@@ -243,6 +246,12 @@ async function handle(req, res) {
     return buf ? send(res, 200, buf, { 'Content-Type': MIME[path.extname(name)] || 'application/octet-stream', 'Cache-Control': 'public, max-age=31536000, immutable' }) : html(res, 404, R.notFound());
   }
   if (p === '/api/leads' && m === 'POST') return createLead(req, res);
+  if (p === '/api/chat' && m === 'POST') {
+    if (store.get('settings').chatEnabled === false) return json(res, 404, { error: 'Not found' });
+    if (limited('chat:' + ip(req), 40, 600000) || limited('chat:all', 3000, 600000)) return json(res, 429, { error: 'Too many requests. Try again later.' });
+    const b = await readJson(req, 4000);
+    return json(res, 200, chat.reply({ q: typeof b.q === 'string' ? b.q : '', lang: b.lang, path: typeof b.path === 'string' ? b.path.slice(0, 200) : '', stamp: store.get('meta').updatedAt }));
+  }
 
   if (p === '/admin' || p.startsWith('/admin/')) {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -281,9 +290,13 @@ async function handle(req, res) {
   }
 
   if (m !== 'GET' && m !== 'HEAD') return send(res, 405, 'Method not allowed');
-  if (LEGACY[p]) return redirect(res, LEGACY[p], 301);
+  let lang = 'en';
+  if (p.length > 1 && p.endsWith('/')) return redirect(res, p.replace(/\/+$/, ''), 301);
+  if (p === '/ar' || p.startsWith('/ar/')) { lang = 'ar'; p = p.slice(3) || '/'; }
+  const pre = lang === 'ar' ? '/ar' : '';
+  if (LEGACY[p]) return redirect(res, (pre + LEGACY[p]).replace(/\/$/, '') || '/', 301);
   const legacy = p.match(/^\/(courses|trainers)\/([a-z0-9-]+)\.html$/);
-  if (legacy) return redirect(res, '/' + legacy[1] + '/' + legacy[2], 301);
+  if (legacy) return redirect(res, pre + '/' + legacy[1] + '/' + legacy[2], 301);
   if (p.length > 1 && p.endsWith('/')) return redirect(res, p.replace(/\/+$/, ''), 301);
 
   if (p === '/sitemap.xml') return send(res, 200, R.sitemap(), { 'Content-Type': MIME['.xml'], 'Cache-Control': 'no-cache' });
@@ -292,15 +305,16 @@ async function handle(req, res) {
   if (p === '/favicon.ico') return redirect(res, '/assets/img/favicon.svg', 301);
 
   const simple = { '/': R.home, '/courses': R.courses, '/about': R.about, '/trainers': R.trainers, '/clients': R.clients, '/training-calendar': R.calendar, '/register': R.register, '/contact': R.contact, '/privacy': R.privacy };
-  if (simple[p]) return html(res, 200, simple[p]());
+  if (simple[p]) return html(res, 200, simple[p](lang));
   const one = p.match(/^\/(courses|trainers)\/([a-z0-9-]+)$/);
-  const page = one ? (one[1] === 'courses' ? R.course(one[2]) : R.trainer(one[2])) : null;
-  return page ? html(res, 200, page) : html(res, 404, R.notFound());
+  const page = one ? (one[1] === 'courses' ? R.course(one[2], lang) : R.trainer(one[2], lang)) : null;
+  return page ? html(res, 200, page) : html(res, 404, R.notFound(lang));
 }
 
 async function main() {
   await store.init();
   R = createRenderer(store);
+  chat = createChat(R);
   if (store.get('users').length === 0) {
     if (process.env.ADMIN_USER && String(process.env.ADMIN_PASSWORD || '').length >= 10) {
       await store.set('users', [Object.assign({ username: process.env.ADMIN_USER, createdAt: new Date().toISOString() }, hashPassword(process.env.ADMIN_PASSWORD))]);

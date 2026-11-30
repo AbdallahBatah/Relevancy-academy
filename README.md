@@ -77,3 +77,10 @@ public/assets/     website CSS, JavaScript and images
 seed/              starting content
 tests/smoke.js     automated checks (npm test)
 ```
+
+## Arabic version, WhatsApp button and chat assistant
+
+- **Arabic (RTL)**: every page also exists under `/ar/...` with the same address (for example `/ar/courses/agentic-ai-automation`). English is the default language. Pages carry `hreflang` links, the sitemap lists both languages and `llms.txt` has an Arabic section. Arabic pages use the Tajawal font.
+- **Editing Arabic**: Admin > **Arabic (العربية)**. Pages, courses, trainers, company texts and interface texts (menus, buttons, forms) each have an Arabic editor. Anything left empty falls back to English. The admin panel itself stays in English. Arabic content is stored in `pages_ar`, `courses_ar`, `trainers_ar`, `settings_ar` and `strings`.
+- **WhatsApp button**: floating button on every page. The number is Settings > Contact details > WhatsApp number. Switch it off under Settings > Chat assistant and WhatsApp.
+- **Chat assistant** (`lib/chat.js`, `POST /api/chat`): answers visitors in English and Arabic from the site's own content (courses, modules, FAQs, trainers, contact details), so it updates as soon as content is saved. It does not call any external AI service and cannot answer beyond what the site says; unknown questions are handed to WhatsApp and the contact page. Its wording is under Arabic > Interface texts (`chat_*`, `chip_*`).

@@ -132,3 +132,7 @@ code { background: var(--mist); padding: 1px 5px; border-radius: 4px; }
   #modal { padding: 10px; }
   #toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
 }
+
+/* Arabic editing */
+table.strings td { vertical-align: top; } table.strings textarea { width: 100%; min-width: 220px; resize: vertical; } table.strings code { font-size: .8rem; word-break: break-all; }
+[dir="auto"]:lang(ar), textarea[dir="auto"], input[dir="auto"] { font-family: inherit; }

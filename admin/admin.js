@@ -139,8 +139,8 @@
       if (t === 'select' || t === 'icon') {
         var opts = t === 'icon' ? ICONS.map(function (i) { return [i, ICON_NAMES[i]]; }) : spec.options;
         inp = h('select', {}, opts.map(function (o) { return h('option', { value: o[0] }, o[1]); })); inp.value = obj[k] || opts[0][0]; if (obj[k] === undefined) obj[k] = inp.value;
-      } else if (t === 'textarea') inp = h('textarea', { rows: spec.rows || 3 });
-      else inp = h('input', { type: 'text' });
+      } else if (t === 'textarea') inp = h('textarea', { rows: spec.rows || 3, dir: 'auto' });
+      else inp = h('input', { type: 'text', dir: 'auto' });
       if (t !== 'select' && t !== 'icon') inp.value = obj[k] == null ? '' : obj[k];
       if (spec.placeholder) inp.placeholder = spec.placeholder;
       lab = h('label', {}, h('span', { text: spec.label }));
@@ -227,6 +227,7 @@
       { k: 'address', label: 'Full address (as shown)' }, { k: 'street', label: 'Street address (for search engines)' }, { k: 'city', label: 'City' }, { k: 'countryCode', label: 'Country code (JO, SA, QA, AE…)' }] },
     { title: 'Countries served', fields: [{ k: 'countries', label: 'Countries (one per line)', type: 'textarea', rows: 4, help: 'Used in the registration form, structured data for search engines and llms.txt.' }] },
     { title: 'Brand images', fields: [{ k: 'logo', label: 'Logo', type: 'image' }, { k: 'logoWhite', label: 'Logo for dark backgrounds', type: 'image' }, { k: 'partnerBadge', label: 'Google Partner badge', type: 'image' }, { k: 'shareImage', label: 'Default social share image', type: 'image' }] },
+    { title: 'Chat assistant and WhatsApp', note: 'The assistant answers visitors from the content of this website (courses, trainers, FAQs and contact details) in English and Arabic. Its wording is under Arabic > Interface texts (keys starting with chat_ and chip_).', fields: [{ k: 'chatEnabled', label: 'Show the chat assistant on every page', type: 'bool', def: true }, { k: 'whatsappButton', label: 'Show the floating WhatsApp button (uses the WhatsApp number above)', type: 'bool', def: true }] },
     { title: 'Design', fields: [{ k: 'animatedBackground', label: 'Animated network background and page motion', type: 'bool', def: true, help: 'Moving dots and connecting lines behind every page. Visitors who turn on "reduce motion" on their device see a still version.' }] },
     { title: 'Footer', fields: [{ k: 'footerAbout', label: 'Footer description', type: 'textarea', rows: 2 }, { k: 'copyright', label: 'Copyright line' }, { k: 'footerBase', label: 'Right-hand footer line' }] },
     { title: 'Leads', fields: [{ k: 'webhookUrl', label: 'Send every new lead to this webhook (optional)', help: 'Paste a Zapier, Make.com or CRM webhook address to forward leads to email, WhatsApp or a spreadsheet.' }] },
@@ -279,8 +280,8 @@
       function open(l) {
         var m = $('#modal'), f = l.fields || {}, notes = h('textarea', { rows: 3 }), status = h('select', {}, ['new', 'contacted', 'enrolled', 'closed'].map(function (s) { return h('option', { value: s }, s); }));
         notes.value = l.notes || ''; status.value = l.status; m.hidden = false; m.innerHTML = '';
-        var kv = h('dl', { class: 'kv' }, h('dt', { text: 'Received' }), h('dd', { text: fmt(l.createdAt) }), h('dt', { text: 'Form' }), h('dd', { text: l.type + (l.page ? ' (' + l.page + ')' : '') }));
-        Object.keys(f).forEach(function (k) { kv.appendChild(h('dt', { text: k.replace(/_/g, ' ') })); kv.appendChild(h('dd', { text: f[k] })); });
+        var kv = h('dl', { class: 'kv' }, h('dt', { text: 'Received' }), h('dd', { text: fmt(l.createdAt) }), h('dt', { text: 'Form' }), h('dd', { text: l.type + (l.page ? ' (' + l.page + ')' : '') }), h('dt', { text: 'Website language' }), h('dd', { text: l.lang === 'ar' ? 'Arabic' : 'English' }));
+        Object.keys(f).forEach(function (k) { kv.appendChild(h('dt', { text: k.replace(/_/g, ' ') })); kv.appendChild(h('dd', { text: f[k], dir: 'auto' })); });
         m.appendChild(h('div', { class: 'box' }, h('h2', { text: f.name || 'Lead' }), kv, h('div', { class: 'f' }, h('label', { text: 'Status' }), status), h('div', { class: 'f' }, h('label', { text: 'Internal notes' }), notes),
           h('div', { class: 'bar' }, h('button', { class: 'btn', type: 'button', onclick: function () { api('/leads/' + l.id, 'PATCH', { status: status.value, notes: notes.value }).then(function (r) { leads = r.leads; S.leadStats.fresh = leads.filter(function (x) { return x.status === 'new'; }).length; menu(); m.hidden = true; draw(); toast('Lead updated.'); }); } }, 'Save'),
             f.phone ? link('WhatsApp', 'https://wa.me/' + String(f.phone).replace(/\D/g, ''), 'btn ghost') : null, f.email ? link('Email', 'mailto:' + f.email, 'btn ghost') : null,
@@ -319,10 +320,15 @@
   function editView(col, one, schema, i) {
     var item = S[col][i];
     if (!item) { location.hash = '#' + col; return; }
+    var origSlug = item.slug, arCol = col + '_ar';
     var path = (col === 'courses' ? '/courses/' : '/trainers/');
     var words = h('span', { class: 'pill' });
-    var count = function () { if (col !== 'courses') return; var n = (item.sections || []).reduce(function (a, s) { return a + (s.blocks || []).reduce(function (b, x) { return b + (String(x.text || '').match(/[A-Za-z0-9$+%']+/g) || []).length; }, 0); }, 0); words.textContent = n + ' words'; words.className = 'pill ' + (n >= 1000 ? 'good' : 'bad'); };
-    setTop('Edit ' + one.toLowerCase() + ': ' + item.name, [col === 'courses' ? words : null, link('All ' + one.toLowerCase() + 's', '#' + col, 'btn ghost'), h('a', { class: 'btn ghost', href: path + item.slug, target: '_blank', rel: 'noopener', text: 'View page' }), saveButton(col, function () { return S[col]; }, function () { editView(col, one, schema, i); })]);
+    var count = function () { if (col !== 'courses') return; var n = (item.sections || []).reduce(function (a, s) { return a + (s.blocks || []).reduce(function (b, x) { return b + (String(x.text || '').match(/[\p{L}\p{N}$+%']+/gu) || []).length; }, 0); }, 0); words.textContent = n + ' words'; words.className = 'pill ' + (n >= 1000 ? 'good' : 'bad'); };
+    setTop('Edit ' + one.toLowerCase() + ': ' + item.name, [col === 'courses' ? words : null, link('All ' + one.toLowerCase() + 's', '#' + col, 'btn ghost'), link('Arabic version', '#arabic/' + (col === 'courses' ? 'course' : 'trainer') + ':' + item.slug, 'btn ghost'), h('a', { class: 'btn ghost', href: path + item.slug, target: '_blank', rel: 'noopener', text: 'View page' }), saveButton(col, function () { return S[col]; }, function () {
+      var now = S[col][i] && S[col][i].slug, tr = S[arCol] || {};
+      if (now && now !== origSlug && tr[origSlug]) { tr[now] = tr[origSlug]; delete tr[origSlug]; return save(arCol, tr, 'Saved. The Arabic version moved to the new address.').then(function () { editView(col, one, schema, i); }); }
+      editView(col, one, schema, i);
+    })]);
     show(form(schema, item)); count(); $('#view').addEventListener('input', count);
   }
   V.courses = function (i) {
@@ -354,6 +360,76 @@
     setTop('Edit page: ' + def.name, [link('All pages', '#pages', 'btn ghost'), def.path ? h('a', { class: 'btn ghost', href: def.path, target: '_blank', rel: 'noopener', text: 'View page' }) : null, saveButton('pages', function () { return S.pages; })]);
     show(form(def.groups, S.pages[key]));
   };
+  /* ---------- Arabic content ---------- */
+  var AR_SKIP = { slug: 1, published: 1, trainers: 1, sameAs: 1 };
+  function arGroups(groups, top) {
+    return groups.map(function (g) {
+      return { title: g.title, note: g.note, cols: g.cols, fields: g.fields.filter(function (f) { return !AR_SKIP[f.k] && !(top && (f.type === 'icon' || f.type === 'image')); }) };
+    }).filter(function (g) { return g.fields.length; });
+  }
+  function clone(x) { return JSON.parse(JSON.stringify(x == null ? null : x)); }
+  // start from the English copy so every field is visible, then lay the saved Arabic over it
+  function arDraft(en, ar) {
+    var out = clone(en) || {};
+    Object.keys(ar || {}).forEach(function (k) {
+      var v = ar[k];
+      if (v == null || v === '' || (Array.isArray(v) && !v.length)) return;
+      out[k] = v && typeof v === 'object' && !Array.isArray(v) && out[k] && typeof out[k] === 'object' && !Array.isArray(out[k]) ? arDraft(out[k], v) : clone(v);
+    });
+    return out;
+  }
+  var AR_NOTE = 'You are editing the Arabic version (shown under /ar). Fields that still show English text have not been translated yet: replace them with Arabic. Addresses, icons, images and publishing follow the English version.';
+  var AR_SETTINGS = [{ title: 'Company texts in Arabic', fields: [{ k: 'siteName', label: 'Academy name' }, { k: 'agencyName', label: 'Parent company name' }, { k: 'address', label: 'Full address (as shown)' }, { k: 'street', label: 'Street address' }, { k: 'city', label: 'City' },
+    { k: 'countries', label: 'Countries (one per line, same order as the English list)', type: 'textarea', rows: 4 }, { k: 'footerAbout', label: 'Footer description', type: 'textarea', rows: 2 }, { k: 'copyright', label: 'Copyright line' }, { k: 'footerBase', label: 'Footer line' },
+    { k: 'orgDescription', label: 'Organization description (structured data)', type: 'textarea', rows: 2 }, { k: 'certificate', label: 'Certificate awarded' }, { k: 'llmsIntro', label: 'llms.txt summary', type: 'textarea', rows: 3 }] }];
+  V.arabic = function (arg) {
+    var kind = String(arg || '').split(':')[0], key = String(arg || '').split(':').slice(1).join(':');
+    var back = link('All Arabic content', '#arabic', 'btn ghost');
+    var view = function (path) { return h('a', { class: 'btn ghost', href: '/ar' + (path === '/' ? '' : path), target: '_blank', rel: 'noopener', text: 'View Arabic page' }); };
+    var note = h('p', { class: 'notice', text: AR_NOTE });
+    if (kind === 'page' && PAGES[key]) {
+      var draft = arDraft(S.pages[key] || {}, (S.pages_ar || {})[key]);
+      setTop('Arabic: ' + PAGES[key].name, [back, PAGES[key].path ? view(PAGES[key].path) : null, saveButton('pages_ar', function () { var all = S.pages_ar || {}; all[key] = draft; return all; })]);
+      return show([note].concat(form(arGroups(PAGES[key].groups), draft)));
+    }
+    if ((kind === 'course' || kind === 'trainer')) {
+      var col = kind === 'course' ? 'courses' : 'trainers', en = S[col].filter(function (x) { return x.slug === key; })[0];
+      if (!en) { location.hash = '#arabic'; return; }
+      var d = arDraft(en, (S[col + '_ar'] || {})[key]);
+      ['slug', 'published', 'trainers', 'sameAs', 'icon'].forEach(function (k) { delete d[k]; }); if (kind === 'trainer') delete d.photo;
+      setTop('Arabic: ' + en.name, [back, link('English version', '#' + col + '/' + S[col].indexOf(en), 'btn ghost'), view('/' + col + '/' + key), saveButton(col + '_ar', function () { var all = S[col + '_ar'] || {}; all[key] = d; return all; })]);
+      return show([note].concat(form(arGroups(kind === 'course' ? COURSE : TRAINER, true), d)));
+    }
+    if (kind === 'settings') {
+      var sd = arDraft({}, S.settings_ar); AR_SETTINGS[0].fields.forEach(function (f) { if (sd[f.k] == null) sd[f.k] = S.settings[f.k] || ''; });
+      setTop('Arabic: company texts', [back, saveButton('settings_ar', function () { return sd; })]);
+      return show([note].concat(form(AR_SETTINGS, sd)));
+    }
+    if (kind === 'strings') {
+      var st = clone(S.strings) || { en: {}, ar: {} }, body = h('tbody'), q = '';
+      var keys = Object.keys(st.en).sort();
+      var drawS = function () {
+        body.innerHTML = '';
+        keys.filter(function (k) { return !q || (k + ' ' + st.en[k] + ' ' + (st.ar[k] || '')).toLowerCase().indexOf(q) > -1; }).forEach(function (k) {
+          var cell = function (lang) { var i = h('textarea', { rows: String(st[lang][k] || '').length > 60 ? 3 : 1, dir: 'auto' }); i.value = st[lang][k] || ''; i.addEventListener('input', function () { st[lang][k] = i.value; changed(); }); return h('td', {}, i); };
+          body.appendChild(h('tr', {}, h('td', {}, h('code', { text: k })), cell('en'), cell('ar')));
+        });
+      };
+      var search = h('input', { type: 'search', placeholder: 'Search a key or text…', oninput: function () { q = search.value.toLowerCase(); drawS(); } });
+      setTop('Interface texts', [back, saveButton('strings', function () { return st; })]);
+      drawS();
+      return show([h('p', { class: 'hint', text: 'Short texts used across the website in both languages: menu labels, buttons, form labels, messages and the chat assistant. Words in {braces} are filled in automatically, keep them as they are.' }), h('div', { class: 'bar' }, search),
+        h('div', { class: 'table-wrap' }, h('table', { class: 'strings' }, h('thead', {}, h('tr', {}, ['Key', 'English', 'Arabic'].map(function (t) { return h('th', { text: t }); }))), body))]);
+    }
+    setTop('Arabic content', [h('a', { class: 'btn ghost', href: '/ar', target: '_blank', rel: 'noopener', text: 'View Arabic website' })]);
+    var done = function (v) { return h('span', { class: 'pill ' + (v ? 'good' : 'bad'), text: v ? 'Translated' : 'Shows English' }); };
+    var table = function (title, rows) { return h('section', { class: 'card' }, h('h2', { text: title }), h('div', { class: 'table-wrap' }, h('table', {}, h('tbody', {}, rows.map(function (r) { return h('tr', {}, h('td', {}, h('a', { href: r[1] }, h('strong', { text: r[0] }))), h('td', {}, r[2]), h('td', {}, link('Edit Arabic', r[1], 'btn ghost small'))); }))))); };
+    show([h('p', { class: 'hint', text: 'The Arabic website lives under /ar with the same page addresses. Anything not translated here falls back to the English text. The admin panel itself stays in English.' }),
+      table('Pages', Object.keys(PAGES).map(function (k) { return [PAGES[k].name, '#arabic/page:' + k, done((S.pages_ar || {})[k] && Object.keys(S.pages_ar[k]).length)]; })),
+      table('Courses', S.courses.map(function (c) { return [c.name, '#arabic/course:' + c.slug, done((S.courses_ar || {})[c.slug])]; })),
+      table('Trainers', S.trainers.map(function (c) { return [c.name, '#arabic/trainer:' + c.slug, done((S.trainers_ar || {})[c.slug])]; })),
+      table('Site-wide', [['Company texts (name, address, footer)', '#arabic/settings', done(S.settings_ar && S.settings_ar.siteName)], ['Interface texts (menus, buttons, forms, chat assistant)', '#arabic/strings', done(S.strings && S.strings.ar && Object.keys(S.strings.ar).length)]])]);
+  };
   V.settings = function () { setTop('Settings', [saveButton('settings', function () { return S.settings; })]); show(form(SETTINGS, S.settings)); };
   V.media = function () {
     setTop('Media library', [h('button', { class: 'btn', type: 'button', onclick: function () { pickFile(true, function () { V.media(); }); } }, 'Upload images')]);
@@ -369,8 +445,8 @@
     var badge = function (n, max, min) { return h('span', { class: 'pill ' + (!n || n > max ? 'bad' : n < min ? '' : 'good'), text: String(n || 0) }); };
     show([h('p', { class: 'hint', text: 'Titles and descriptions for every page. The sitemap, robots.txt and llms.txt are rebuilt automatically whenever you save content. Green means the length is in the recommended range (title 30 to 60, description 110 to 160).' }),
       h('div', { class: 'table-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Page', 'Meta title', 'Len', 'Meta description', 'Len', ''].map(function (t) { return h('th', { text: t }); }))), h('tbody', {}, S.seo.map(function (p) {
-        var href = p.kind === 'page' ? '#pages/' + p.key : '#' + p.kind + 's/' + S[p.kind + 's'].findIndex(function (x) { return x.slug === p.key; });
-        return h('tr', {}, h('td', {}, h('a', { href: p.path, target: '_blank', rel: 'noopener', text: p.path })), h('td', { text: p.title || 'Missing' }), h('td', {}, badge((p.title || '').length, 60, 30)), h('td', { text: p.desc || 'Missing' }), h('td', {}, badge((p.desc || '').length, 160, 110)), h('td', {}, link('Edit', href, 'btn ghost small')));
+        var href = p.lang === 'ar' ? '#arabic/' + p.kind + ':' + p.key : p.kind === 'page' ? '#pages/' + p.key : '#' + p.kind + 's/' + S[p.kind + 's'].findIndex(function (x) { return x.slug === p.key; });
+        return h('tr', {}, h('td', {}, h('a', { href: p.path, target: '_blank', rel: 'noopener', text: p.path })), h('td', { text: p.title || 'Missing', dir: 'auto' }), h('td', {}, badge((p.title || '').length, 60, 30)), h('td', { text: p.desc || 'Missing', dir: 'auto' }), h('td', {}, badge((p.desc || '').length, 160, 110)), h('td', {}, link('Edit', href, 'btn ghost small')));
       })))),
       h('section', { class: 'card' }, h('h2', { text: 'Site-wide SEO settings' }), h('p', { class: 'hint', text: 'The website address, countries served, llms.txt summary, tracking code and the search-engine visibility switch are under Settings.' }), h('div', {}, link('Open Settings', '#settings', 'btn ghost')))]);
   };
@@ -387,7 +463,7 @@
   };
 
   /* ---------- navigation ---------- */
-  var MENU = [['dashboard', 'Dashboard'], ['leads', 'Leads'], ['courses', 'Courses'], ['trainers', 'Trainers'], ['clients', 'Clients'], ['pages', 'Pages'], ['media', 'Media library'], ['seo', 'SEO'], ['settings', 'Settings'], ['account', 'Account and backup']];
+  var MENU = [['dashboard', 'Dashboard'], ['leads', 'Leads'], ['courses', 'Courses'], ['trainers', 'Trainers'], ['clients', 'Clients'], ['pages', 'Pages'], ['arabic', 'Arabic (العربية)'], ['media', 'Media library'], ['seo', 'SEO'], ['settings', 'Settings'], ['account', 'Account and backup']];
   function menu() {
     var cur = (location.hash.slice(1) || 'dashboard').split('/')[0], m = $('#menu'); m.innerHTML = '';
     MENU.forEach(function (x) { m.appendChild(h('a', { href: '#' + x[0], class: x[0] === cur ? 'on' : '' }, x[1], x[0] === 'leads' && S.leadStats.fresh ? h('span', { class: 'count', text: String(S.leadStats.fresh) }) : null)); });
