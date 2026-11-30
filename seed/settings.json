@@ -29,5 +29,9 @@
  "chatEnabled": true,
  "whatsappButton": true,
  "chatAI": true,
- "chatInstructions": ""
+ "chatInstructions": "",
+ "socialInstagram": "https://www.instagram.com/relevancyagency/",
+ "socialFacebook": "https://www.facebook.com/p/Relevancy-Agency-61566306347416/",
+ "socialLinkedin": "https://www.linkedin.com/company/relevancy-agency",
+ "googleVerification": "RMGhaKnXyOGRGkQaymlrxJlgJM8Mi-FJpM0VXNrGn5k"
 }

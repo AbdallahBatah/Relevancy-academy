@@ -41,6 +41,8 @@ require('../server.js').then(async (server) => {
     ok('chat falls back for unrelated questions', (await chat('pizza recipe', 'en')).fallback === true);
     ok('chat ignores oversized input', (await fetch(B + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: 'x'.repeat(30000) }) }).catch(() => ({ status: 413 }))).status === 413);
     ok('WhatsApp button configured', /"whatsapp":"962794993224"/.test(home) && /"waButton":true/.test(home));
+    ok('Google verification tag present', /<meta name="google-site-verification" content="RMGhaKnXyOGRGkQaymlrxJlgJM8Mi-FJpM0VXNrGn5k">/.test(home) && /google-site-verification/.test(ar));
+    ok('social profiles in footer and structured data', /class="social"/.test(home) && /instagram\.com\/relevancyagency/.test(home) && /linkedin\.com\/company\/relevancy-agency/.test(ar) && /"sameAs":\["https:\/\/www\.instagram/.test(home));
     ok('unknown page is 404', (await fetch(B + '/no-such-page')).status === 404);
     ok('old .html address redirects', (await fetch(B + '/courses.html', { redirect: 'manual' })).status === 301);
     ok('path traversal blocked', (await fetch(B + '/assets/..%2f..%2fserver.js')).status !== 200 && (await fetch(B + '/assets/%2e%2e/%2e%2e/package.json')).status !== 200);
