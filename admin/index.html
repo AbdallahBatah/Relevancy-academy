@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Relevancy Academy CMS</title>
+<link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="#dashboard"><img src="/assets/img/relevancy-logo-white.png" alt="Relevancy"><span>CMS</span></a>
+    <nav id="menu"></nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">View website</a>
+      <form method="post" action="/admin/logout"><button type="submit">Sign out</button></form>
+    </div>
+  </aside>
+  <main>
+    <header class="top"><button class="burger" type="button" id="burger" aria-label="Menu">Menu</button><h1 id="title">Dashboard</h1><div id="actions"></div></header>
+    <div id="view" class="view"><p>Loading…</p></div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" hidden></div>
+<script src="/admin/assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "dm": "<circle class=\"fl\" cx=\"7\" cy=\"38\" r=\"3\"/><path d=\"M7 38 17 26l7 6\"/><path class=\"ar\" d=\"M24 32 40 10M29 10h11v11\"/>",
+ "ads": "<path d=\"M26 12H6v28h34V24\"/><path class=\"ar\" d=\"M22 28 42 8M30 8h12v12\"/>",
+ "seo": "<circle cx=\"20\" cy=\"20\" r=\"13\"/><path d=\"M30 30l12 12\"/><path class=\"ar\" d=\"M14 26l12-12M17 14h9v9\"/>",
+ "biz": "<path d=\"M9 42V32M21 42V25\" stroke-width=\"5\"/><path class=\"ar\" d=\"M34 42V9M25 18l9-9 9 9\"/>",
+ "film": "<path d=\"M6 21h36v21H6z\"/><path class=\"fl\" d=\"M20 26v11l10-5.500z\"/><path class=\"ar\" d=\"M6 15 41 6\"/>",
+ "agent": "<circle cx=\"24\" cy=\"10\" r=\"5\"/><circle cx=\"9\" cy=\"38\" r=\"5\"/><circle cx=\"39\" cy=\"38\" r=\"5\"/><path d=\"M21 15 12 33M27 15l9 18\"/><path class=\"ar\" d=\"M16 38h14M25 33l5 5-5 5\"/>",
+ "person": "<circle cx=\"18\" cy=\"14\" r=\"7\"/><path d=\"M4 42c0-10 6-15 14-15s14 5 14 15\"/><path class=\"ar\" d=\"M32 20 44 8M35 8h9v9\"/>",
+ "hands": "<path d=\"M5 8h38v26H5zM16 42h16M24 34v8\"/><path class=\"ar\" d=\"M14 20l7 8 13-15\"/>",
+ "pin": "<path d=\"M24 44C14 32 9 26 9 19a15 15 0 0 1 30 0c0 7-5 13-15 25z\"/><path class=\"ar\" d=\"M19 24l10-10M21 14h8v8\"/>",
+ "mail": "<path d=\"M5 10h38v28H5z\"/><path class=\"ar\" d=\"M5 10l19 16 19-16\"/>",
+ "phone": "<path d=\"M15 4h18v40H15z\"/><path class=\"ar\" d=\"M21 37h6\"/>",
+ "mods": "<path d=\"M6 12h28M6 24h22M6 36h14\"/><path class=\"ar\" d=\"M28 40l13-13M31 27h10v10\"/>",
+ "table": "<path d=\"M5 9h38v30H5zM5 19h38M19 9v30\"/><path class=\"ar\" d=\"M25 33l9-9M27 24h7v7\"/>",
+ "tools": "<path d=\"M7 41 24 24\"/><circle cx=\"31\" cy=\"17\" r=\"11\"/><path class=\"ar\" d=\"M27 21l8-8M29 13h6v6\"/>",
+ "check": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path class=\"ar\" d=\"M15 24l7 7 12-14\"/>",
+ "mark": "<path d=\"M9 14l10 24\"/><path class=\"ar\" d=\"M19 38 32 9M24 12l8-3 3 8\"/>",
+ "faq": "<path d=\"M6 8h36v24H22l-10 9v-9H6z\"/><path class=\"ar\" d=\"M19 25l10-10M21 15h8v8\"/>",
+ "cert": "<circle cx=\"24\" cy=\"18\" r=\"13\"/><path d=\"M16 29l-4 15 12-6 12 6-4-15\"/><path class=\"ar\" d=\"M18 18l5 5 8-9\"/>"
+}

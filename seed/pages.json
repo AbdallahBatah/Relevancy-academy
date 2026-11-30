@@ -1,0 +1,586 @@
+{
+ "shared": {
+  "diffHeading": "What makes us different",
+  "diffLead": "We're not a typical training center. We're practitioners first, trainers second.",
+  "diff": [
+   {
+    "icon": "person",
+    "title": "Practitioner-led",
+    "text": "Every instructor actively works on client projects at Relevancy Agency. We teach what we do, not what we read."
+   },
+   {
+    "icon": "hands",
+    "title": "80% hands-on",
+    "text": "Our courses are built around practice. You build real campaigns, create real assets and use real tools from session one."
+   },
+   {
+    "icon": "pin",
+    "title": "Regionally relevant",
+    "text": "Case studies, examples and strategies tailored to the Jordanian and MENA market. Not generic global playbooks."
+   }
+  ],
+  "partnerHeading": "Certified excellence: Google Premier Partner",
+  "partnerText": "Relevancy Academy is backed by Relevancy Agency, a certified Google Premier Partner. Our training is grounded in strategies and tools we use to deliver real results for clients every day.",
+  "placesHeading": "Training across Jordan and the Gulf",
+  "placesLead": "Join a public intake in Amman or online, or bring the trainers to your team in any of these countries.",
+  "places": [
+   {
+    "title": "Jordan",
+    "text": "Our home. Public intakes run in person at our Amman offices, with on-site programs for companies, chambers and public institutions across the Kingdom."
+   },
+   {
+    "title": "Saudi Arabia",
+    "text": "On-site programs for company and government teams, delivered at your offices, with online and hybrid intakes for individuals."
+   },
+   {
+    "title": "Qatar",
+    "text": "On-site workshops for ministries and companies, plus online intakes you can join from Doha."
+   },
+   {
+    "title": "United Arab Emirates",
+    "text": "On-site training for government entities and companies, plus online and hybrid intakes."
+   }
+  ],
+  "clientsHeading": "Organizations that trust Relevancy",
+  "clientsLead": "Government and development organizations, and companies in pharma, automotive, retail and technology.",
+  "ctaHeading": "Ready to learn from people who do this every day?",
+  "ctaText": "Tell us which course you want and how you prefer to attend. We reply with the next intake details.",
+  "faqIntro": "Straight answers to what people ask us before they join.",
+  "faqAskTitle": "Still have a question?",
+  "faqAskText": "The Academy team answers course and registration questions directly.",
+  "trainersSectionLead": "You learn from people who do this work for clients every week at Relevancy Agency, and who bring those live projects into the room."
+ },
+ "home": {
+  "seoTitle": "Digital Marketing & AI Training in Jordan & GCC | Relevancy",
+  "seoDesc": "Learn digital marketing and AI from practitioners who run campaigns daily. Hands-on courses in Jordan, Saudi Arabia, Qatar and the UAE, in person or online.",
+  "h1": "Learn Digital Marketing & AI From Practitioners Who Do It Daily",
+  "lead": "Not theory. Not textbooks. Real skills taught by professionals who actively run campaigns, build AI solutions and deliver results for clients every day.",
+  "partnerLine": "Backed by Relevancy Agency, a certified Google Premier Partner.",
+  "figures": [
+   {
+    "n": "500,000+",
+    "label": "Students trained"
+   },
+   {
+    "n": "10",
+    "label": "Years of Relevancy Agency"
+   },
+   {
+    "n": "80%",
+    "label": "Hands-on practice in every course"
+   },
+   {
+    "n": "6",
+    "label": "Courses in digital marketing and AI"
+   }
+  ],
+  "coursesHeading": "Courses",
+  "coursesLead": "Six hands-on programs in digital marketing and AI. Each one ends with real work you built yourself.",
+  "galleryHeading": "Inside our training rooms",
+  "galleryLead": "Real sessions, real participants, and the certificates they leave with.",
+  "gallery": [
+   {
+    "src": "/assets/img/ai-digital-marketing-training-graduates.jpg",
+    "alt": "Graduates of the AI in Digital Marketing training in Amman"
+   },
+   {
+    "src": "/assets/img/training-graduates-certificates.jpg",
+    "alt": "Graduates holding their Relevancy certificates"
+   },
+   {
+    "src": "/assets/img/digital-marketing-ai-training-closing.jpg",
+    "alt": "Closing session of the AI-powered digital marketing training"
+   },
+   {
+    "src": "/assets/img/corporate-team-training.jpg",
+    "alt": "On-site training for a company team"
+   },
+   {
+    "src": "/assets/img/group-training-spark.jpg",
+    "alt": "Group training day at Spark"
+   },
+   {
+    "src": "/assets/img/certificate-ceremony-amman.jpg",
+    "alt": "Certificate ceremony after a course at our Amman offices"
+   }
+  ],
+  "trainersHeading": "Your trainers",
+  "trainersLead": "The people who teach here spend the rest of their week on client work at Relevancy Agency.",
+  "faqHeading": "Frequently asked questions",
+  "faq": [
+   {
+    "q": "Who are the instructors at Relevancy Academy?",
+    "a": "All our instructors are active practitioners at Relevancy Agency, one of Jordan's leading digital marketing and AI consultancies. They teach what they do every day, not from textbooks."
+   },
+   {
+    "q": "What courses does Relevancy Academy offer?",
+    "a": "We offer hands-on courses in Digital Marketing (SEO, social media, content, Google Ads) and AI for Business. Programs are available for business owners, university students, corporate teams and school students."
+   },
+   {
+    "q": "Do I need prior experience to join?",
+    "a": "Most courses are designed for beginners and require no prior experience. Each course page lists specific prerequisites so you can find the right fit."
+   },
+   {
+    "q": "What is the class format?",
+    "a": "Our courses are 80% hands-on. You'll work on real campaigns, use real tools and build portfolio-ready assets from session one. Formats include in-person (Amman), online and hybrid."
+   },
+   {
+    "q": "Where is Relevancy Academy located?",
+    "a": "We're located at {{address}}, at the offices of Relevancy Agency. Online and hybrid options are also available for students outside Amman, and we deliver on-site training for teams in Saudi Arabia, Qatar and the UAE."
+   },
+   {
+    "q": "Is Relevancy Academy a Google Partner?",
+    "a": "Yes. Relevancy Academy is backed by Relevancy Agency, a certified Google Premier Partner. Our training is grounded in strategies and tools recognized by Google."
+   }
+  ]
+ },
+ "courses": {
+  "seoTitle": "Digital Marketing & AI Courses | Jordan, KSA, Qatar, UAE",
+  "seoDesc": "Six hands-on digital marketing and AI courses for individuals and teams in Jordan, Saudi Arabia, Qatar and the UAE. Taught by working practitioners.",
+  "h1": "Digital marketing and AI courses",
+  "lead": "Six practical programs taught by working practitioners. Choose the skill you need, build something real with it, and leave able to use it the next day.",
+  "whoHeading": "Who our courses are for",
+  "whoLead": "Programs are available for individuals and for teams.",
+  "who": [
+   {
+    "title": "Business owners",
+    "text": "Understand where your marketing budget goes and what AI can take off your desk."
+   },
+   {
+    "title": "Corporate teams",
+    "text": "Training shaped around your sector, your tools and the tasks your people handle every week."
+   },
+   {
+    "title": "University students and graduates",
+    "text": "Job-ready skills and a portfolio of real work to show employers."
+   },
+   {
+    "title": "School students",
+    "text": "A practical, age-appropriate introduction to digital skills and AI."
+   }
+  ],
+  "photos": [
+   {
+    "src": "/assets/img/ai-digital-marketing-training-graduates.jpg",
+    "alt": "Graduates of the AI in Digital Marketing training in Amman"
+   },
+   {
+    "src": "/assets/img/training-graduates-certificates.jpg",
+    "alt": "Graduates holding their Relevancy certificates"
+   }
+  ],
+  "howHeading": "How every course works",
+  "faqHeading": "Questions about our courses",
+  "faq": [
+   {
+    "q": "Which course should I start with?",
+    "a": "If you are new to marketing, start with Digital Marketing with AI. If you want to raise your productivity in any job, start with AI for Business. The other courses go deeper into one skill: advertising, search, filmmaking or automation."
+   },
+   {
+    "q": "Can I take more than one course?",
+    "a": "Yes. The courses are designed to fit together. Many participants follow AI for Business with Agentic AI and Automation, or Digital Marketing with AI with the Digital Ads or SEO course."
+   },
+   {
+    "q": "Are the courses available for company teams?",
+    "a": "Yes. Every course can be delivered for a team, at your offices or ours, with exercises built on your own sector and tasks."
+   },
+   {
+    "q": "Do I receive a certificate?",
+    "a": "Yes. Participants who complete a course receive a CPD UK accredited certificate of completion."
+   },
+   {
+    "q": "How are the courses delivered?",
+    "a": "Courses are 80% hands-on and run in person in Amman, online or in a hybrid format, depending on the course and the intake. Company teams in Jordan, Saudi Arabia, Qatar and the UAE can book on-site delivery."
+   },
+   {
+    "q": "How do I register?",
+    "a": "Open the registration form, choose your course and tell us how you prefer to attend. Our team replies with the details of the next intake."
+   }
+  ]
+ },
+ "about": {
+  "seoTitle": "About Relevancy Academy | Practitioner-Led AI Training",
+  "seoDesc": "Relevancy Academy is the training arm of Relevancy Agency, a Google Premier Partner, teaching digital marketing and AI in Jordan and the Gulf.",
+  "h1": "Practitioners first, trainers second",
+  "lead": "Relevancy Academy is where the team behind Relevancy Agency teaches what it does for clients every day: digital marketing and AI that produce results in Jordan, Saudi Arabia, Qatar and the UAE.",
+  "heroPhoto1": {
+   "src": "/assets/img/relevancy-team-amman.jpg",
+   "alt": "The Relevancy team at work in Amman"
+  },
+  "heroPhoto2": {
+   "src": "/assets/img/team-1-billion-followers-summit-2026.jpg",
+   "alt": "The Relevancy team at the 1 Billion Followers Summit 2026"
+  },
+  "figures": [
+   {
+    "n": "500,000+",
+    "label": "Students trained"
+   },
+   {
+    "n": "10",
+    "label": "Years of Relevancy Agency"
+   },
+   {
+    "n": "30+",
+    "label": "Training programs delivered"
+   },
+   {
+    "n": "4",
+    "label": "Countries: Jordan, Saudi Arabia, Qatar and the UAE"
+   }
+  ],
+  "storyHeading": "Why the Academy exists",
+  "story": "Relevancy Agency has spent ten years planning campaigns, building websites and, more recently, building AI solutions for clients across the region. Over that time our team kept being asked the same thing by clients, colleagues and students: can you teach us how you do it?\n\nRelevancy Academy is the answer. It is not a typical training center. Every instructor works on live client projects during the same week they teach, so the examples in the room are current, the tools are the ones we use ourselves, and the advice has already been tested with real budgets.",
+  "quote": "Strategy is only valuable when people can use it.",
+  "quoteBy": "The rule behind every Relevancy Academy course",
+  "storyAfter": "That is why our courses are 80% hands-on, why participants work on their own business or job from the first session, and why each program ends with something finished, such as a campaign, an audit, an automation or a short film.",
+  "storyPhotos": [
+   {
+    "src": "/assets/img/ai-productivity-training-certificates.jpg",
+    "alt": "Certificate day at the Boosting Productivity with AI program"
+   },
+   {
+    "src": "/assets/img/digital-ads-with-ai-graduates.jpg",
+    "alt": "Digital Ads with AI graduates with their certificates"
+   }
+  ],
+  "whoHeading": "Who we train",
+  "whoLead": "Our programs are open to individuals and built for teams. We have trained teams in government entities and international development organizations, leading banks, and companies in pharmaceuticals, automotive and retail.",
+  "who": [
+   {
+    "icon": "person",
+    "title": "Business owners",
+    "text": "Understand and direct your own marketing, and see what AI can take off your desk."
+   },
+   {
+    "icon": "hands",
+    "title": "Corporate teams",
+    "text": "Practical skills in your own sector and tools, built on the tasks your people handle every week."
+   },
+   {
+    "icon": "cert",
+    "title": "University students and graduates",
+    "text": "Job-ready experience and a portfolio of real work to show employers."
+   },
+   {
+    "icon": "mark",
+    "title": "School students",
+    "text": "First structured steps in digital skills and AI, at the right level."
+   }
+  ],
+  "galleryHeading": "From our training rooms",
+  "galleryLead": "Moments from programs we have delivered for company teams, institutions and individual participants, at our offices and on site.",
+  "gallery": [
+   {
+    "src": "/assets/img/ai-productivity-training-certificates.jpg",
+    "alt": "Certificate day at the Boosting Productivity with AI program"
+   },
+   {
+    "src": "/assets/img/relevancy-agency-team.jpg",
+    "alt": "Relevancy Agency team in a working session"
+   },
+   {
+    "src": "/assets/img/restaurant-association-workshop.jpg",
+    "alt": "Workshop for members of the Jordan Restaurant Association"
+   },
+   {
+    "src": "/assets/img/digital-ads-with-ai-graduates.jpg",
+    "alt": "Digital Ads with AI graduates with their certificates"
+   },
+   {
+    "src": "/assets/img/group-training-spark.jpg",
+    "alt": "Group training day at Spark"
+   },
+   {
+    "src": "/assets/img/certificate-ceremony-amman.jpg",
+    "alt": "Certificate ceremony after a course at our Amman offices"
+   },
+   {
+    "src": "/assets/img/course-graduates-amman.jpg",
+    "alt": "Relevancy Academy graduates with their certificates"
+   },
+   {
+    "src": "/assets/img/digital-marketing-graduates-the-office.jpg",
+    "alt": "Course graduates at The Office, Amman"
+   },
+   {
+    "src": "/assets/img/corporate-team-training.jpg",
+    "alt": "On-site training for a company team"
+   }
+  ],
+  "keepHeading": "What stays with you after a course",
+  "keepLead": "Learning continues after the last session.",
+  "keep": [
+   {
+    "icon": "tools",
+    "title": "The AI Package",
+    "text": "Ready prompts, templates and resources prepared by the Relevancy team, yours to keep and reuse after the course."
+   },
+   {
+    "icon": "person",
+    "title": "Relevancy AI Community",
+    "text": "A place to follow new tools and updates, and to come back with questions once you are applying what you learned."
+   },
+   {
+    "icon": "cert",
+    "title": "CPD UK accredited certificate",
+    "text": "A completion certificate from an accredited provider that you can add to your CV and LinkedIn profile."
+   }
+  ],
+  "trainersHeading": "Meet the trainers",
+  "faqHeading": "Questions about Relevancy Academy",
+  "faq": [
+   {
+    "q": "What is the relationship between Relevancy Academy and Relevancy Agency?",
+    "a": "Relevancy Academy is the training arm of Relevancy Agency, a digital marketing and AI consultancy and certified Google Premier Partner. The Academy's trainers are the agency's own practitioners."
+   },
+   {
+    "q": "Who teaches at Relevancy Academy?",
+    "a": "Jawdat Shammas, Abdallah Battah and Sarah Jood. All three work on client projects at Relevancy Agency and teach from that daily practice."
+   },
+   {
+    "q": "Are Relevancy Academy certificates accredited?",
+    "a": "Yes. Participants receive a completion certificate with CPD UK accreditation, which can be added to a CV and LinkedIn profile."
+   },
+   {
+    "q": "Do you train companies and government organizations?",
+    "a": "Yes. We have trained teams in government entities, international organizations and leading companies in banking, pharmaceuticals, automotive and retail across Jordan, Saudi Arabia, Qatar and the UAE."
+   },
+   {
+    "q": "Where do you deliver training?",
+    "a": "At our offices in Amman, online, in hybrid formats, and on-site for company teams in Jordan, Saudi Arabia, Qatar and the UAE."
+   },
+   {
+    "q": "What language are the courses taught in?",
+    "a": "Courses are delivered in Arabic, with English used for technical terms and tools."
+   }
+  ]
+ },
+ "trainers": {
+  "seoTitle": "Digital Marketing & AI Trainers in Jordan & GCC | Relevancy",
+  "seoDesc": "Meet Jawdat Shammas, Abdallah Battah and Sarah Jood: working practitioners who teach digital marketing and AI in Jordan, Saudi Arabia, Qatar and the UAE.",
+  "h1": "Trainers who do the work they teach",
+  "lead": "Three practitioners from Relevancy Agency. Between client campaigns, AI projects and consulting, they have trained more than 500,000 students across the region.",
+  "photo": {
+   "src": "/assets/img/team-1-billion-followers-summit-2026.jpg",
+   "alt": "The Relevancy team at the 1 Billion Followers Summit 2026"
+  },
+  "trioHeading": "What you get from a practitioner",
+  "faqHeading": "Questions about our trainers",
+  "faq": [
+   {
+    "q": "Who teaches at Relevancy Academy?",
+    "a": "Jawdat Shammas, Abdallah Battah and Sarah Jood. All three work on client projects at Relevancy Agency, a Google Premier Partner, and teach from that daily practice."
+   },
+   {
+    "q": "Do the trainers deliver training outside Jordan?",
+    "a": "Yes. They train company and government teams on-site in Jordan, Saudi Arabia, Qatar and the UAE, and lead online and hybrid intakes."
+   },
+   {
+    "q": "Can I request a specific trainer for my team?",
+    "a": "Yes. Mention the trainer in your message and we will plan the program around their availability and your team's goals."
+   },
+   {
+    "q": "Can I book a trainer for a consultation or a talk?",
+    "a": "Yes. Use the contact page to describe the topic and audience, and the Academy team will arrange it."
+   }
+  ]
+ },
+ "clients": {
+  "seoTitle": "Our Clients in Jordan and the Gulf | Relevancy Academy",
+  "seoDesc": "Government, development, pharma, automotive, retail and technology organizations in Jordan and the Gulf that trust Relevancy for training and projects.",
+  "h1": "Clients who trust Relevancy",
+  "lead": "Organizations we have worked with and trained, from government and development programs to leading companies across the region. The examples you see in our courses come from this work.",
+  "sectorsHeading": "Sectors we know from the inside",
+  "sectorsLead": "Our trainers run projects in these sectors every week, so the cases in the room match the work your team does.",
+  "sectors": [
+   {
+    "icon": "biz",
+    "title": "Government and development",
+    "text": "Public institutions, foundations and international development programs."
+   },
+   {
+    "icon": "cert",
+    "title": "Healthcare and pharma",
+    "text": "Pharmaceutical manufacturers, clinics and medical centers."
+   },
+   {
+    "icon": "ads",
+    "title": "Automotive, food and retail",
+    "text": "Dealerships, food brands, retail groups and e-commerce."
+   },
+   {
+    "icon": "agent",
+    "title": "Technology and services",
+    "text": "Fintech, logistics, office solutions and professional services firms."
+   }
+  ],
+  "galleryHeading": "Training with client teams",
+  "galleryLead": "On-site programs and workshops delivered for organizations and their people.",
+  "gallery": [
+   {
+    "src": "/assets/img/corporate-team-training.jpg",
+    "alt": "On-site training for a company team"
+   },
+   {
+    "src": "/assets/img/group-training-spark.jpg",
+    "alt": "Group training day at Spark"
+   },
+   {
+    "src": "/assets/img/restaurant-association-workshop.jpg",
+    "alt": "Workshop for members of the Jordan Restaurant Association"
+   },
+   {
+    "src": "/assets/img/ai-productivity-training-certificates.jpg",
+    "alt": "Certificate day at the Boosting Productivity with AI program"
+   }
+  ],
+  "faqHeading": "Questions about our clients",
+  "faq": [
+   {
+    "q": "Who does Relevancy work with?",
+    "a": "Government and international development organizations, foundations, and companies in pharmaceuticals and healthcare, automotive, food and retail, logistics, technology and professional services, across Jordan, Saudi Arabia, Qatar and the UAE."
+   },
+   {
+    "q": "Are these training clients or agency clients?",
+    "a": "Both. Some organizations work with Relevancy Agency on digital marketing and AI projects, some have had their teams trained by our practitioners, and several have done both."
+   },
+   {
+    "q": "Do course examples come from this client work?",
+    "a": "Yes. The examples and exercises in our courses are drawn from real projects, with client data removed or anonymized."
+   },
+   {
+    "q": "Can you build a training program for our organization?",
+    "a": "Yes. Tell us your sector, team size and goals through the contact page, and we will design a program around your team's real tasks."
+   }
+  ],
+  "ctaHeading": "Bring this experience to your team",
+  "ctaText": "Tell us about your organization and goals. We reply with a training plan built around your team."
+ },
+ "calendar": {
+  "seoTitle": "Training Calendar and Course Intakes | Relevancy Academy",
+  "seoDesc": "See which courses are open for registration and ask for the next intake: in person in Amman, online, or on-site in Jordan, Saudi Arabia, Qatar and the UAE.",
+  "h1": "Training calendar",
+  "lead": "Intakes run through the year, in person in Amman, online and hybrid. Choose a course and ask for the next intake. For company teams in Jordan, Saudi Arabia, Qatar and the UAE, we set the dates together.",
+  "listHeading": "Courses open for registration",
+  "listLead": "Every course below is accepting registration requests for its next intake.",
+  "stepsHeading": "How scheduling works",
+  "steps": [
+   {
+    "title": "Choose your course",
+    "text": "Read the course page and check that the level fits you."
+   },
+   {
+    "title": "Send a registration request",
+    "text": "Tell us how you want to attend and which days suit you."
+   },
+   {
+    "title": "Receive the intake details",
+    "text": "We reply with the next start date, schedule and format."
+   },
+   {
+    "title": "Confirm and start",
+    "text": "Confirm your place and arrive with your laptop."
+   }
+  ],
+  "teamHeading": "Training for company teams",
+  "teamLead": "Private intakes are scheduled around your team. We agree the dates and location with you and build the exercises on your team's real tasks. Training can take place at your offices in Jordan, Saudi Arabia, Qatar or the UAE, at ours in Amman, or online.",
+  "teamPhoto": {
+   "src": "/assets/img/corporate-team-training.jpg",
+   "alt": "On-site training for a company team"
+  },
+  "faqHeading": "Questions about dates and scheduling",
+  "faq": [
+   {
+    "q": "When does the next intake start?",
+    "a": "Intakes are scheduled through the year for each course. Send a registration request for the course you want, and our team will confirm the next start date and schedule."
+   },
+   {
+    "q": "Can a company choose its own training dates?",
+    "a": "Yes. For company teams we agree the dates, daily hours and location with you, and adjust the schedule to fit your working hours."
+   },
+   {
+    "q": "Are there online or hybrid intakes?",
+    "a": "Yes. Courses run in person in Amman, online and in hybrid formats. Tell us your preference in the registration form so we can match you to the right intake."
+   },
+   {
+    "q": "What days and times do courses run?",
+    "a": "Schedules vary by course and intake. Mention the days and times that suit you when you register, and we will offer the closest available option."
+   },
+   {
+    "q": "What happens after I send a registration request?",
+    "a": "Our team contacts you with the intake details and the steps to confirm your place. Sending the form does not commit you to anything."
+   },
+   {
+    "q": "Can I be notified when a new intake opens?",
+    "a": "Yes. Register your interest in the course and we will contact you when the next intake is announced."
+   }
+  ]
+ },
+ "register": {
+  "seoTitle": "Register for a Digital Marketing or AI Course | Relevancy",
+  "seoDesc": "Register for a digital marketing or AI course with Relevancy Academy in Jordan, Saudi Arabia, Qatar or the UAE. We reply with the next intake details.",
+  "h1": "Register for a course",
+  "lead": "Tell us which course you want and how you prefer to attend. We reply with the details of the next intake.",
+  "faqHeading": "Questions about registration",
+  "faq": [
+   {
+    "q": "Is the registration form a commitment to pay?",
+    "a": "No. The form is a registration request. We contact you with the intake details, and your place is confirmed only after you agree to them."
+   },
+   {
+    "q": "What happens after I register?",
+    "a": "Our team reviews your request and contacts you by phone, WhatsApp or email with the next intake's schedule, format and the steps to confirm your place."
+   },
+   {
+    "q": "Can I register several people from my company?",
+    "a": "Yes. Choose the company team option, enter the number of participants, and we will prepare a training proposal for your team."
+   },
+   {
+    "q": "How do I find out the course fees?",
+    "a": "Fees depend on the course and format. We send them together with the intake details after you register."
+   },
+   {
+    "q": "Can I register for more than one course?",
+    "a": "Yes. Send one request per course, or list the other courses you are interested in under additional notes."
+   },
+   {
+    "q": "I am not sure which course fits me. What should I do?",
+    "a": "Choose the closest option and describe your goal in the notes. We will recommend the right course before you confirm anything."
+   }
+  ]
+ },
+ "contact": {
+  "seoTitle": "Contact Relevancy Academy | Amman, Jordan and the GCC",
+  "seoDesc": "Contact Relevancy Academy about digital marketing and AI courses, team training in Jordan and the Gulf, or a consultation. Email, phone and inquiry form.",
+  "h1": "Contact Relevancy Academy",
+  "lead": "Questions about a course, training for your team, or a consultation with one of our trainers. Write to us and the Academy team will reply.",
+  "faqHeading": "Questions about contacting us",
+  "faq": [
+   {
+    "q": "How can I contact Relevancy Academy?",
+    "a": "Send the form on this page, email {{email}}, or call {{phone}}."
+   },
+   {
+    "q": "Where is Relevancy Academy located?",
+    "a": "At the offices of Relevancy Agency: {{address}}."
+   },
+   {
+    "q": "Who should I contact about training for my company?",
+    "a": "Use the form and choose training for my team. Tell us your sector, team size and goals, and we will prepare a tailored program."
+   },
+   {
+    "q": "Do you offer training outside Amman?",
+    "a": "Yes. We deliver online and hybrid courses, and on-site training for company teams in Jordan, Saudi Arabia, Qatar and the UAE."
+   },
+   {
+    "q": "Can I book a consultation with one of the trainers?",
+    "a": "Yes. Choose consultation or speaking in the form and mention the trainer you would like to speak to."
+   },
+   {
+    "q": "I want to register for a course. Should I use this form?",
+    "a": "The registration form is faster for that. It asks for the course and format so we can reply with the right intake details."
+   }
+  ]
+ }
+}

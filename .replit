@@ -1,0 +1,9 @@
+run = "node server.js"
+entrypoint = "server.js"
+
+[deployment]
+run = ["node", "server.js"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80

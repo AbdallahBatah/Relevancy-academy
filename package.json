@@ -1,0 +1,9 @@
+{
+  "name": "relevancy-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Relevancy Academy website with a built-in CMS and admin panel. No dependencies.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

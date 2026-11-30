@@ -1,0 +1,983 @@
+[
+ {
+  "slug": "digital-marketing-with-ai",
+  "name": "Digital Marketing with AI",
+  "published": true,
+  "icon": "dm",
+  "tagline": "The full digital marketing toolkit, from strategy and content to search, ads and analytics, with AI built into every step.",
+  "h1": "Digital Marketing with AI",
+  "lead": "A complete, practical route into digital marketing. You plan, publish, advertise and measure for a real business, and you learn where AI saves hours and where your own judgment still has to lead.",
+  "seoTitle": "Digital Marketing with AI Course | Relevancy Academy",
+  "seoDesc": "Hands-on digital marketing course taught by practitioners in Jordan, Saudi Arabia, Qatar and the UAE. Build a real marketing plan with AI at every step.",
+  "structure": "7 modules with a final project",
+  "intake": "Dates on request",
+  "facts": [
+   {
+    "label": "Level",
+    "value": "Beginner to intermediate. No prior experience needed"
+   },
+   {
+    "label": "Format",
+    "value": "In person in Amman, online or hybrid. On-site for teams in Jordan, Saudi Arabia, Qatar and the UAE"
+   },
+   {
+    "label": "Approach",
+    "value": "80% hands-on, built around your own business or brand"
+   },
+   {
+    "label": "You leave with",
+    "value": "A complete digital marketing plan and live assets"
+   },
+   {
+    "label": "Certificate",
+    "value": "CPD UK accredited certificate of completion"
+   },
+   {
+    "label": "Language",
+    "value": "Arabic, with English technical terms"
+   }
+  ],
+  "trainers": [
+   "jawdat-shammas",
+   "abdallah-battah",
+   "sarah-jood"
+  ],
+  "photo": {
+   "src": "/assets/img/ai-digital-marketing-training-graduates.jpg",
+   "alt": "Graduates of the AI in Digital Marketing training in Amman"
+  },
+  "sections": [
+   {
+    "heading": "A marketing course built around doing the work",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Most people who want to learn digital marketing already know the vocabulary. They have heard of SEO, reels, Google Ads and funnels. What they are missing is the order of work: what to do first, how the channels support each other, and how to tell whether any of it is paying off. This course is organized around that order.\n\nYou choose one business at the start. It can be your own company, your employer's brand, or a project you want to launch. Every session then produces a piece of that business's marketing: its audience profile, its content calendar, its search plan, its first campaigns and its reporting dashboard. By the last session those pieces add up to a working plan you can present to a manager or run yourself.\n\nAI is part of each step because that is how marketing teams work today. At Relevancy Agency we use it daily for research, drafting, analysis and reporting on client accounts. You learn the same habits, including the one that matters most: checking what the tool gives you against real data and the voice of your brand before anything goes live."
+     }
+    ]
+   },
+   {
+    "heading": "Who this course is for",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Business owners | You want to stop guessing where your marketing budget goes, brief an agency properly, or run the essentials in-house.\nMarketing and sales staff | You handle one channel today and want the full picture so you can plan campaigns from start to finish.\nUniversity students and graduates | You want job-ready skills and a portfolio that shows real work, beyond a list of certificates.\nCareer changers | You come from another field, as several of our own trainers did from pharmacy, and want a structured way in."
+     }
+    ]
+   },
+   {
+    "heading": "What you will be able to do",
+    "blocks": [
+     {
+      "type": "ul",
+      "text": "Describe your customers in detail and map the journey they take from first search to repeat purchase.\nPlan a month of content across platforms, and produce it faster with AI without losing your brand's voice.\nMake a website easier to find on Google, on maps, and in AI answers.\nSet up and read Google Ads and Meta campaigns with a clear objective and a sensible budget.\nBuild email and WhatsApp sequences that follow up with leads automatically.\nRead Google Analytics 4 and turn the numbers into decisions your manager can act on."
+     }
+    ]
+   },
+   {
+    "heading": "Course modules",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Seven modules, each ending in a hands-on activity on your chosen business. The activities are the course. The explanations exist to prepare you for them."
+     },
+     {
+      "type": "modules",
+      "text": "Foundations: market, customer and journey | How digital marketing fits into a business plan. Objectives and KPIs that mean something, audience research, personas, and the customer journey from awareness to loyalty. Where AI helps with research and where it invents answers. | Use AI to draft two customer personas from real reviews and comments, then map their journey and pick the three touchpoints that matter most.\nContent and social media | Content pillars, platform roles, and what performs on Instagram, Facebook, TikTok, LinkedIn and YouTube in Jordan and the Gulf. Writing hooks and captions, briefing designs, and producing short video. Building a prompt library that writes in your brand's tone. | Build a 30-day content calendar with captions for the first week, and produce three posts ready to publish.\nSearch: SEO and Search Everywhere | How Google ranks pages, how people now search on maps, social platforms and AI assistants, and the on-page basics that still decide most results. A first look at keyword research and Google Business Profile. | Audit your homepage and two key pages, and rewrite their titles and descriptions.\nPaid advertising essentials | How the auction works on Google and Meta, campaign objectives, targeting, budgets and bidding in plain language. Writing ads that match what people searched for or scrolled past. Reading results without drowning in metrics. | Build the full structure of one Google Search campaign and one Meta campaign, including audiences, ad copy and budget split.\nEmail, WhatsApp and CRM | Collecting leads properly, segmenting a contact list, and writing sequences that sound like a person. Where a CRM fits and how simple automation keeps follow-up from depending on memory. | Write a three-message welcome sequence and set the trigger that sends it.\nAnalytics and reporting | Google Analytics 4 without the jargon: traffic sources, events, conversions. Linking Search Console. Building a one-page Looker Studio dashboard, and using AI to summarize performance and flag what changed. | Build a dashboard for your business and write the five-line summary you would send to a decision-maker.\nFinal project: your integrated plan | You bring the pieces together into one marketing plan with objectives, channels, budget logic, a 90-day calendar and a measurement plan. You present it and receive direct feedback from the trainers. | Present your plan to the group as you would to a client or a manager."
+     }
+    ]
+   },
+   {
+    "heading": "How AI is used in this course",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "We treat AI as a capable assistant with no knowledge of your business until you give it some. You will learn to write prompts that carry context: who the customer is, what the brand sounds like, what the offer is and what a good result looks like. The difference in output is immediate."
+     },
+     {
+      "type": "table",
+      "text": "Task | Without AI | With AI, done properly\nAudience research | Hours of reading reviews and competitor pages | A structured summary you verify against real comments\nContent calendar | A blank spreadsheet and a deadline | A full draft in minutes, edited to fit your voice\nAd copy | Two or three variations | Fifteen variations to test, sorted by angle\nMonthly report | Copying numbers into slides | A dashboard plus a written summary of what changed and why"
+     },
+     {
+      "type": "p",
+      "text": "You will also see the limits. AI can produce confident mistakes, generic copy and invented statistics. Each module includes a review step so that checking becomes a habit."
+     }
+    ]
+   },
+   {
+    "heading": "Tools you will work with",
+    "blocks": [
+     {
+      "type": "tags",
+      "text": "Claude\nChatGPT\nGemini\nGoogle Ads\nMeta Ads Manager\nGoogle Analytics 4\nSearch Console\nLooker Studio\nGoogle Business Profile\nCanva"
+     },
+     {
+      "type": "p",
+      "text": "Most of the work can be done on free plans. Before the course starts we tell you which accounts to open and whether any paid plan is worth having."
+     }
+    ]
+   },
+   {
+    "heading": "Why learn this at Relevancy Academy",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The Academy is the training arm of Relevancy Agency, a certified Google Premier Partner. The people teaching you manage campaigns for clients in automotive, healthcare, banking and e-commerce during the same week they teach. The examples come from the Jordanian and wider MENA market: Arabic search behavior, local platforms and payment habits, budgets that match the region.\n\nThe course is 80% hands-on. You work on your own laptop from the first session, and you leave with material you can use on Monday morning."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do I need marketing experience to join the Digital Marketing with AI course?",
+    "a": "No. The course starts from the foundations and builds up. If you already work in marketing, you will move faster through the early modules and spend more time on your project."
+   },
+   {
+    "q": "Do I need my own business to take part?",
+    "a": "No. You can work on your employer's brand, a family business, or a project idea. We help you choose one in the first session so that every activity has a real subject."
+   },
+   {
+    "q": "Which AI tools will I use?",
+    "a": "Mainly Claude, ChatGPT and Gemini for research, writing and analysis, alongside the marketing platforms themselves. We explain before the course which free plans are enough."
+   },
+   {
+    "q": "Will I run real campaigns during the course?",
+    "a": "You build complete campaign structures inside the real platforms. Whether you publish them with a live budget is your decision, and the trainers review your setup either way."
+   },
+   {
+    "q": "Is this course suitable for a company team?",
+    "a": "Yes. For teams we adapt the examples and the final project to your sector and deliver the course at your offices or ours."
+   },
+   {
+    "q": "Do I receive a certificate?",
+    "a": "Yes. Participants who complete the course receive a CPD UK accredited certificate of completion."
+   }
+  ]
+ },
+ {
+  "slug": "digital-advertising-google-social-media",
+  "name": "Digital Ads: Google and Social Media",
+  "published": true,
+  "icon": "ads",
+  "tagline": "Plan, launch and optimize paid campaigns on Google, Meta, LinkedIn, TikTok and Snapchat, with tracking you can trust.",
+  "h1": "Digital Ads: Google and Social Media Advertising",
+  "lead": "A practical course in paid media. You learn how each platform's auction works, how to structure campaigns that match a business goal, and how to read results well enough to decide where the next dinar goes.",
+  "seoTitle": "Digital Ads Course: Google, Meta, TikTok | Relevancy Academy",
+  "seoDesc": "Learn Google Ads and social media advertising on Meta, LinkedIn, TikTok and Snapchat from a Google Premier Partner team in Jordan and the Gulf.",
+  "structure": "9 modules with a campaign plan",
+  "intake": "Dates on request",
+  "facts": [
+   {
+    "label": "Level",
+    "value": "Beginner to intermediate"
+   },
+   {
+    "label": "Format",
+    "value": "In person in Amman, online or hybrid. On-site for teams in Jordan, Saudi Arabia, Qatar and the UAE"
+   },
+   {
+    "label": "Platforms",
+    "value": "Google, YouTube, Meta, LinkedIn, TikTok, Snapchat"
+   },
+   {
+    "label": "You leave with",
+    "value": "A complete multi-platform campaign plan with tracking"
+   },
+   {
+    "label": "Certificate",
+    "value": "CPD UK accredited certificate of completion"
+   },
+   {
+    "label": "Language",
+    "value": "Arabic, with English technical terms"
+   }
+  ],
+  "trainers": [
+   "sarah-jood",
+   "abdallah-battah"
+  ],
+  "photo": {
+   "src": "/assets/img/digital-ads-with-ai-graduates.jpg",
+   "alt": "Digital Ads with AI graduates with their certificates"
+  },
+  "sections": [
+   {
+    "heading": "Paid media taught by people who run it every day",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Advertising platforms are easy to start with and expensive to learn by trial and error. Anyone can boost a post or launch a search campaign in ten minutes. The cost shows up later, in budgets spent on the wrong audience, campaigns that compete with each other, and reports full of numbers that do not answer whether the ads made money.\n\nThis course is taught by the team behind Relevancy Agency's paid media work. Relevancy is a Google Premier Partner, and our trainers hold Google Ads certifications across Search, Display, Video, App and Performance Max. They manage live accounts for clients across Jordan and the Gulf, and they bring those accounts' lessons into the room: what a healthy account structure looks like, how budgets behave in small markets, and which platform suits which objective.\n\nYou will work inside the real ad managers throughout. By the end you will have built a full campaign plan for one business across search and social, with the tracking needed to judge it honestly."
+     }
+    ]
+   },
+   {
+    "heading": "Who this course is for",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Business owners and managers | You pay for ads, or are about to, and want to understand what you are buying and how to hold an agency or employee to account.\nMarketing executives | You post and boost today and want to move into proper campaign planning, bidding and measurement.\nE-commerce teams | You need sales campaigns that track revenue correctly and scale without losing efficiency.\nFreelancers and graduates | You want a skill that clients pay for, and a portfolio piece that proves you can plan a campaign end to end."
+     }
+    ]
+   },
+   {
+    "heading": "Course modules",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Nine modules that follow the way a campaign is actually built: strategy first, then each platform, then creative, tracking and optimization."
+     },
+     {
+      "type": "modules",
+      "text": "Advertising strategy and the funnel | Choosing objectives that match the business goal. Awareness, consideration and conversion campaigns, and what each should be measured by. Estimating budgets, cost per result and break-even before spending anything. | Write the one-page media brief for your business: objective, audience, offer, budget and success measure.\nGoogle Search Ads | How the auction, Quality Score and Ad Rank work. Keyword research and match types, negative keywords, account structure, responsive search ads and assets. Arabic and English search behavior in the region. | Build a search campaign with two ad groups, keywords, negatives and three ads.\nPerformance Max, Display, YouTube and App campaigns | When automation helps and what it needs from you: audience signals, asset groups and clean conversion data. Display and remarketing, YouTube formats, and the basics of app campaigns. | Plan a Performance Max asset group and a YouTube remarketing campaign for your business.\nMeta Ads: Facebook, Instagram and WhatsApp | Campaign objectives, Advantage+ options, audiences, placements and budgets. Lead forms and click-to-WhatsApp campaigns, which matter a great deal in this market. Creative formats that work in feed, stories and reels. | Build a lead generation campaign with two audiences and three creatives.\nLinkedIn Ads for B2B | Targeting by job title, industry and company. Lead Gen Forms, sponsored content and message ads. Making the higher cost per click worth paying. | Design a LinkedIn campaign aimed at one specific decision-maker profile.\nTikTok and Snapchat Ads | How these platforms differ in audience and creative style, especially for Saudi Arabia and the Gulf. Spark Ads, Snap formats, and pixel setup. | Write a creative brief and hook list for a short-video campaign.\nAd creative and copy with AI | Using AI to produce angles, headlines and scripts in volume, then narrowing them down. Creative testing plans. Keeping claims accurate and on-brand, including in regulated sectors such as healthcare. | Generate and shortlist twenty ad variations from one offer, sorted by angle.\nTracking and measurement | Conversions in Google Analytics 4, Google Tag Manager basics, the Meta pixel and Conversions API in plain terms, UTM discipline, and attribution: why platforms disagree with each other and how to read them anyway. | Create a tracking plan that lists every conversion, where it fires and how it is named.\nOptimization and reporting | A weekly routine for reviewing campaigns. Search term reports, budget shifts, creative fatigue, and when to leave a campaign alone. Building a Looker Studio report and using AI to draft the commentary. | Review a sample account, list the five changes you would make, and justify each one."
+     }
+    ]
+   },
+   {
+    "heading": "Which platform for which goal",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "A large part of good media buying is choosing where not to advertise. We spend time on fit, because the right platform at a modest budget usually beats the wrong one at a large budget."
+     },
+     {
+      "type": "table",
+      "text": "Platform | Strongest for | Watch out for\nGoogle Search | People already looking for what you sell | Broad keywords that spend on irrelevant searches\nYouTube and Display | Reach, remarketing and product education | Judging them by last-click sales alone\nMeta | Demand creation, leads and WhatsApp conversations | Creative fatigue and overlapping audiences\nLinkedIn | B2B decision-makers and recruitment | High costs if the offer is weak\nTikTok and Snapchat | Younger audiences and Gulf markets | Polished ads that feel out of place"
+     }
+    ]
+   },
+   {
+    "heading": "What you take away",
+    "blocks": [
+     {
+      "type": "ul",
+      "text": "A complete campaign plan for one business across Google and at least two social platforms.\nCampaign structures you built yourself inside each ad manager, reviewed by a trainer.\nA tracking plan and a reporting template you can reuse on any account.\nA creative testing method and a prompt set for producing ad copy with AI.\nA weekly optimization checklist drawn from how our own team reviews accounts."
+     }
+    ]
+   },
+   {
+    "heading": "How the sessions run",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Each session opens with a short explanation and a live walkthrough inside the platform, then moves to your own build. Trainers review your work on screen and give specific corrections: this keyword is too broad, this audience is too small, this ad does not match the landing page.\n\nWe use anonymized examples from real campaigns in automotive, healthcare, banking, e-commerce and real estate, so you see how the same principles change with the sector and the budget. We also talk plainly about what paid ads cannot fix, such as a slow website, a weak offer or a sales team that does not answer leads."
+     }
+    ]
+   },
+   {
+    "heading": "Tools you will work with",
+    "blocks": [
+     {
+      "type": "tags",
+      "text": "Google Ads\nGoogle Analytics 4\nGoogle Tag Manager\nMeta Ads Manager\nLinkedIn Campaign Manager\nTikTok Ads Manager\nSnapchat Ads\nLooker Studio\nClaude\nGemini"
+     },
+     {
+      "type": "p",
+      "text": "You need a laptop and access to an ad account, or we provide a practice setup. Advertising spend is not required to complete the course."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do I need to spend money on ads during the course?",
+    "a": "No. You build full campaigns inside the real platforms and can leave them unpublished. If you choose to run them with a live budget, the trainers will review your setup first."
+   },
+   {
+    "q": "Does the course cover both Google Ads and social media ads?",
+    "a": "Yes. It covers Google Search, Performance Max, Display and YouTube, then Meta, LinkedIn, TikTok and Snapchat, followed by creative, tracking and optimization across all of them."
+   },
+   {
+    "q": "I already boost posts. Will I learn something new?",
+    "a": "Yes. Boosting uses a small part of what the ad managers can do. You will learn campaign structure, audience strategy, conversion tracking and how to optimize from data."
+   },
+   {
+    "q": "Is the course relevant for Saudi Arabia and the UAE?",
+    "a": "Yes. Our team runs campaigns across Jordan and the Gulf, and the examples include platform habits and costs in those markets."
+   },
+   {
+    "q": "Will this prepare me for Google Ads certification?",
+    "a": "The course covers the practical knowledge behind the Google Ads certifications and is taught by certified trainers. The exams themselves are taken separately through Google Skillshop."
+   },
+   {
+    "q": "Can you train our in-house marketing team?",
+    "a": "Yes. We run this course for company teams using your own accounts and sector, at your offices or ours."
+   }
+  ]
+ },
+ {
+  "slug": "seo-geo-search-everywhere-optimization",
+  "name": "SEO, GEO and Search Everywhere Optimization",
+  "published": true,
+  "icon": "seo",
+  "tagline": "Get found on Google, on maps and in AI answers: on-page SEO, local SEO, AI-powered keyword research and content planning.",
+  "h1": "SEO, GEO and Search Everywhere Optimization",
+  "lead": "People now search on Google, on maps, on social platforms and inside AI assistants. This course teaches you how search works across all of them, and how to make a website the answer they find.",
+  "seoTitle": "SEO and GEO Course: Search Everywhere | Relevancy Academy",
+  "seoDesc": "Practical SEO, AEO and GEO course for Jordan and the Gulf: how Google ranks sites, on-page and local SEO, AI keyword research and AI answers.",
+  "structure": "9 modules with a full site audit",
+  "intake": "Dates on request",
+  "facts": [
+   {
+    "label": "Level",
+    "value": "Beginner to intermediate"
+   },
+   {
+    "label": "Format",
+    "value": "In person in Amman, online or hybrid. On-site for teams in Jordan, Saudi Arabia, Qatar and the UAE"
+   },
+   {
+    "label": "Covers",
+    "value": "SEO, local SEO, AEO and GEO"
+   },
+   {
+    "label": "You leave with",
+    "value": "A full SEO audit and content plan for your website"
+   },
+   {
+    "label": "Certificate",
+    "value": "CPD UK accredited certificate of completion"
+   },
+   {
+    "label": "Language",
+    "value": "Arabic, with English technical terms"
+   }
+  ],
+  "trainers": [
+   "abdallah-battah",
+   "jawdat-shammas",
+   "sarah-jood"
+  ],
+  "photo": {
+   "src": "/assets/img/certificate-ceremony-amman.jpg",
+   "alt": "Certificate ceremony after a course at our Amman offices"
+  },
+  "sections": [
+   {
+    "heading": "Search has more than one front door now",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "For twenty years, being found online meant ranking on a page of ten blue links. That page still matters, and it still sends most of the traffic most websites receive. But a customer in Amman looking for a dentist may now start on Google Maps, check reviews, ask an AI assistant to compare clinics, and watch a short video before ever visiting a website.\n\nWe call the response to this Search Everywhere Optimization. It combines three disciplines. SEO, search engine optimization, makes your pages rank in classic results. AEO, answer engine optimization, shapes content so it can be lifted as a direct answer. GEO, generative engine optimization, improves the chance that AI tools such as Google's AI Overviews, ChatGPT, Gemini and Perplexity mention and cite your brand.\n\nThe foundations are shared. A site that is technically sound, clearly written and trusted by others tends to do well in all three. This course teaches those foundations properly, then shows what is different about each surface. No one can promise a ranking, and we will not. What you will learn is the method that gives a website its best chance, and how to measure whether it is working."
+     }
+    ]
+   },
+   {
+    "heading": "Who this course is for",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Business owners | Your website exists but brings few inquiries, and you want to know what to fix first.\nMarketers and content writers | You publish regularly and want that work to be found, on Google and in AI answers.\nWeb developers and designers | You build sites and want to deliver them search-ready from day one.\nLocal businesses | Clinics, restaurants, shops and service providers who depend on customers nearby."
+     }
+    ]
+   },
+   {
+    "heading": "Course modules",
+    "blocks": [
+     {
+      "type": "modules",
+      "text": "How Google ranks websites | Crawling, indexing and ranking explained without jargon. What search intent is and why it decides which pages can rank. The signals that matter: relevance, quality, authority and page experience. How to read a results page and see what Google believes the searcher wants. | Pick five searches your customers make and record what appears for each: ads, maps, AI answers, videos and organic results.\nOn-page SEO | Titles, meta descriptions, headings, URLs, internal links and image optimization. Writing content that answers the question fully and reads well. Structuring a page so both people and machines understand it at a glance. | Rewrite one of your pages from title to final paragraph using the on-page checklist.\nTechnical essentials | Site speed, mobile experience, HTTPS, sitemaps, robots rules, canonical tags and structured data. You will not become a developer here, but you will know what to ask a developer for and how to check that it was done. | Run your site through Search Console and a speed test, and list the three most urgent technical fixes.\nLocal SEO | Google Business Profile set up correctly: categories, services, photos, posts and messaging. Citations and consistent business details across directories. A review strategy that earns reviews steadily and responds to them well, including the difficult ones. | Audit your Google Business Profile against the local checklist and draft replies to three real reviews.\nAI-powered keyword research | Finding what your customers actually search for, in Arabic and in English. Using AI to expand seed topics, group keywords by intent and spot questions worth answering, then validating the ideas with real data from Search Console and keyword tools. Search volume is treated as a direction, not a forecast. | Build a keyword map of at least thirty terms grouped by intent and assigned to pages.\nAI-assisted content optimization | Using AI to write SEO-optimized page titles, meta descriptions and content outlines, and editing the result so it sounds like your brand and says something true. Avoiding the thin, repetitive pages that AI makes easy to produce and Google has learned to ignore. | Generate and refine titles and descriptions for your top five pages.\nAEO and GEO: being the answer in AI search | How AI answers are assembled and where they find their sources. Writing clear, quotable answers. Entity and brand signals, structured data, FAQ content, mentions on trusted sites, and the role of an llms.txt file. How to check whether AI tools mention your brand today. | Test ten customer questions in three AI assistants, record who gets cited, and plan how to earn a place.\nAuthority and link earning | Why links and mentions still matter and how to earn them without risk: digital PR, partnerships, local organizations and content worth referencing. What to avoid. | List ten realistic link and mention opportunities for your business.\nMeasurement and the content plan | Search Console and Google Analytics 4 for SEO: impressions, clicks, queries and conversions. Setting expectations on timing. Turning everything from the course into a prioritized plan. | Complete your SEO audit and present a three-month content plan."
+     }
+    ]
+   },
+   {
+    "heading": "The hands-on project",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Everything in the course feeds one piece of work on your own website. By the end you will have completed a full SEO audit, used AI to generate optimized titles and descriptions for your top five pages, and created an SEO content plan you can start publishing from."
+     },
+     {
+      "type": "ul",
+      "text": "An audit covering on-page, technical and local factors, with fixes ranked by impact and effort.\nOptimized titles and meta descriptions for your five most important pages.\nA keyword map that assigns each topic to one page, so pages stop competing with each other.\nA three-month content plan with outlines for the first articles.\nA baseline report from Search Console to measure progress against."
+     }
+    ]
+   },
+   {
+    "heading": "SEO, AEO and GEO compared",
+    "blocks": [
+     {
+      "type": "table",
+      "text": " | SEO | AEO | GEO\nWhere you appear | Organic results and maps | Featured snippets, voice and direct answers | AI Overviews and AI assistants\nWhat wins | Relevant, trusted, well-built pages | Clear questions with concise answers | Being a cited, consistent source across the web\nHow you measure | Rankings, clicks, conversions | Snippet presence, impressions | Brand mentions and citations in AI answers"
+     },
+     {
+      "type": "p",
+      "text": "The three overlap far more than they differ, which is why we teach them together."
+     }
+    ]
+   },
+   {
+    "heading": "Tools you will work with",
+    "blocks": [
+     {
+      "type": "tags",
+      "text": "Google Search Console\nGoogle Analytics 4\nGoogle Business Profile\nSEMrush\nPageSpeed Insights\nClaude\nChatGPT\nGemini\nPerplexity"
+     },
+     {
+      "type": "p",
+      "text": "Bring a laptop and, if you can, access to your website's Search Console. If you do not have a website yet, we provide a practice site."
+     }
+    ]
+   },
+   {
+    "heading": "Why learn SEO at Relevancy Academy",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Relevancy Agency has worked on search for a decade, for clients in healthcare, automotive, banking, tourism and e-commerce. Our trainers do this work on live websites in Arabic and English, which is where regional SEO gets interesting: dialect spellings, mixed-language queries, and local platforms that global guides overlook. You learn from examples in your own market, with honest timelines and no ranking guarantees."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between SEO, AEO and GEO?",
+    "a": "SEO improves your visibility in classic search results. AEO structures content so it can be shown as a direct answer. GEO increases the chance that AI tools such as AI Overviews, ChatGPT and Gemini mention and cite your brand. This course covers all three."
+   },
+   {
+    "q": "Do I need technical or coding skills?",
+    "a": "No. The technical module teaches you what to check and what to ask a developer for. Everything else is done through tools with visual interfaces."
+   },
+   {
+    "q": "Do I need my own website to join?",
+    "a": "It helps, because you will audit a real site. If you do not have one, you can work on your employer's site or a practice site we provide."
+   },
+   {
+    "q": "Can you guarantee first-page rankings after the course?",
+    "a": "No, and nobody honestly can. You will learn a proven method, apply it to your site, and leave with a plan and the means to measure progress."
+   },
+   {
+    "q": "Does the course cover Arabic SEO?",
+    "a": "Yes. We cover keyword research, content and local search in both Arabic and English, using examples from Jordan and the Gulf."
+   },
+   {
+    "q": "How is AI used in the course?",
+    "a": "For keyword research, content outlines, and writing titles and meta descriptions, always followed by checking against real search data and editing for accuracy and tone."
+   }
+  ]
+ },
+ {
+  "slug": "ai-for-business-productivity",
+  "name": "AI for Business",
+  "published": true,
+  "icon": "biz",
+  "tagline": "A practical productivity program for accounting, analytics, marketing, strategy and daily task management, focused on Claude and Microsoft Copilot.",
+  "h1": "AI for Business and Productivity",
+  "lead": "A practical program that raises the productivity of accounting, analytics, marketing and strategy teams, and of anyone managing daily tasks and schedules. The focus is on Claude and Microsoft Copilot, alongside the other AI tools that matter at work.",
+  "seoTitle": "AI for Business and Productivity Course | Relevancy Academy",
+  "seoDesc": "Hands-on AI for Business training in Jordan, Saudi Arabia, Qatar and the UAE for accounting, analytics and marketing teams. Claude and Microsoft Copilot.",
+  "structure": "6 modules with a final project",
+  "intake": "Dates on request",
+  "facts": [
+   {
+    "label": "Level",
+    "value": "No technical or coding background needed"
+   },
+   {
+    "label": "Format",
+    "value": "In person in Amman, online or hybrid. On-site for teams in Jordan, Saudi Arabia, Qatar and the UAE"
+   },
+   {
+    "label": "Structure",
+    "value": "Six applied modules and a final project"
+   },
+   {
+    "label": "Includes",
+    "value": "AI Package with 200+ prompts and Relevancy AI Community membership"
+   },
+   {
+    "label": "Certificate",
+    "value": "CPD UK accredited certificate of completion"
+   },
+   {
+    "label": "Bring",
+    "value": "A laptop"
+   }
+  ],
+  "trainers": [
+   "abdallah-battah",
+   "sarah-jood"
+  ],
+  "photo": {
+   "src": "/assets/img/ai-productivity-training-certificates.jpg",
+   "alt": "Certificate day at the Boosting Productivity with AI program"
+  },
+  "sections": [
+   {
+    "heading": "This is not a ChatGPT course or a list of tools to memorise",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The aim is for you and your team to learn how to put AI to work in the job you already do, so that tasks take less time and effort and the output improves. We start from real tasks, and reach for tools only when a task calls for them.\n\nAfter the program, the first question that comes to mind in front of any piece of work should be: how do I get this done with AI, faster and better? Participants leave understanding the logic of working with AI, which outlasts any single product:"
+     },
+     {
+      "type": "ul",
+      "text": "What to use for a given task.\nWhen to use it, and when not to.\nHow to direct it so the result is right the first time.\nHow to connect tools together so work flows from one to the next."
+     }
+    ]
+   },
+   {
+    "heading": "If part of your work involves any of these",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Accounting and finance | Matching data between files, finding differences and outliers in large spreadsheets, and preparing periodic reports.\nAnalytics and reporting | Analyzing data, summarizing results, extracting insight and turning it into clear reports that support a decision.\nMarketing and strategy | Market research, competitor analysis, and building plans, content and presentations to a professional standard.\nDaily tasks and scheduling | Organizing priorities, scheduling meetings and work, summarizing correspondence and minutes, and following up."
+     },
+     {
+      "type": "p",
+      "text": "then this program is designed to give a large share of that time back."
+     }
+    ]
+   },
+   {
+    "heading": "Why Claude and Microsoft Copilot",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Claude is strong at analyzing files and long documents, writing reports and correspondence, and building an assistant that knows how your team works through Projects. Microsoft Copilot works inside the environment most teams already use, across Excel, Word, Outlook, Teams and PowerPoint, so it saves time without changing how people work.\n\nThe main tools take most of the training time. Supporting tools are introduced according to what each department needs."
+     },
+     {
+      "type": "tags",
+      "text": "Claude\nMicrosoft Copilot\nChatGPT\nGemini\nGoogle AI\nCustom GPTs\nAI Research\nAI Agents\nAutomations\nAI Design Tools\nAI Voice\nAI Video"
+     }
+    ]
+   },
+   {
+    "heading": "Course modules",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Six applied modules. Each one is followed by direct practice on tasks from the participants' own work."
+     },
+     {
+      "type": "modules",
+      "text": "AI fundamentals and prompt engineering | How AI actually works, and the difference between models, agents and automations. Then the difference between casual and professional use: writing instructions that return accurate results from the first attempt. | Rewrite three prompts you use today using the professional structure and compare the output.\nClaude for daily work | Analyzing files and long documents, writing reports and correspondence, building Projects and an assistant that knows the team's style, and creating ready outputs such as tables, presentations and simple tools. | Build a Claude Project loaded with your team's guidelines and tone, and use it on a live task.\nMicrosoft Copilot inside office tools | Working with Excel, Word, Outlook, Teams and PowerPoint: summarizing meetings and correspondence, drafting documents and presentations, and analyzing spreadsheets through prompts. | Summarize a long email thread, draft the reply, and turn a document into a short presentation.\nAccounting and data analysis | Matching data between two files, finding differences and outliers, analyzing performance and preparing a report with observations, using Claude and Copilot together. | Reconcile two sample files and produce a findings report a manager could act on.\nMarketing and strategy | Research with AI, analyzing competitors and untapped opportunities, building plans, content and presentations, and producing designs and content with several tools. | Produce a competitor comparison and a one-page plan for a product or service you work on.\nDaily tasks, scheduling and AI workflows | Organizing priorities, scheduling work and meetings, and connecting more than one tool to automate a task that repeats every week or a report that is prepared again and again. | Map one recurring task and build the workflow that completes it."
+     },
+     {
+      "type": "h3",
+      "text": "Final applied project"
+     },
+     {
+      "type": "p",
+      "text": "Each participant presents what they built on a real task from their own job, receives feedback, and leaves with a plan for applying it after the program."
+     }
+    ]
+   },
+   {
+    "heading": "What you achieve after the program",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Participants leave with tools working in their favor and skills they use from the first working day afterwards."
+     },
+     {
+      "type": "cards",
+      "text": "An assistant that knows how you work | A Claude Project or custom assistant set up with your style and your company's tone, so you never start from zero.\nRecurring tasks done in minutes | A workflow that turns a weekly task of several hours into automatic steps.\nFaster, more accurate analysis | File matching, difference detection and summaries with Claude, and with Copilot in Excel.\nClearer scheduling and organization | Daily priorities, schedules for work and meetings, and automatic summaries of correspondence and minutes.\nA project from your real work | Every participant applies the method to a genuine task from their role, and keeps the result.\nProfessional results first time | The skill of writing instructions, plus a library of more than 200 ready prompts."
+     }
+    ]
+   },
+   {
+    "heading": "Before and after",
+    "blocks": [
+     {
+      "type": "table",
+      "text": "Task | Before | After\nPeriodic reports | Hours of collecting and writing | A ready draft you review and approve\nData matching and analysis | Manual checking of large tables | Differences and outliers extracted, with a findings report\nCompetitor analysis and plans | Scattered manual research | A structured report and a clear comparison\nScheduling and follow-up | Manual organization of tasks and meetings | A schedule, priorities and near-automatic follow-up\nEmails and presentations | Writing each message separately | Smart templates in your company's tone"
+     }
+    ]
+   },
+   {
+    "heading": "How each department uses what it learns",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The program teaches the fundamentals and the method, so every participant can build what their own job needs. Some examples:"
+     },
+     {
+      "type": "ul",
+      "text": "Accounting and finance: a tool that analyzes an Excel file and produces a report of observations.\nAnalytics and reporting: an assistant that prepares the weekly report from the data file.\nMarketing and content: a content assistant that writes in your brand's identity and tone.\nStrategy and planning: a decision file that compares options in a single table against set criteria.\nDaily task management: an assistant that turns meeting minutes into tasks with owners.\nScheduling and operations: a workflow that produces the week's schedule and follow-up report, and clear SOPs for repeated procedures."
+     }
+    ]
+   },
+   {
+    "heading": "What comes with the course",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Your gift after the course is the AI Package: more than 200 prompts ready for direct use, together with templates, resources and helper tools prepared by the Relevancy team across AI, design, programming, and website and app building.\n\nYou also join the Relevancy AI Community, where you stay up to date with new tools and updates, and where you can return with questions after the course ends."
+     }
+    ]
+   },
+   {
+    "heading": "Why Relevancy",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Experience from the market | We work every day in AI, automation, AI agents and digital solutions for clients.\nReal examples | Drawn from our projects with major companies in the region and government entities in Jordan, Saudi Arabia and the UAE.\nA program shaped for you | For teams, we build the exercises on your actual tasks in accounting, analytics, marketing and strategy.\nQuality first | If a group needs two or three more hours to finish an application properly, we add them."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does the program suit our team's roles?",
+    "a": "Yes. We start from the tasks that consume your team's time and apply the tools to examples from their real work in accounting, analytics, marketing, strategy and task management."
+   },
+   {
+    "q": "Nobody on our team has a technical background. Can they follow?",
+    "a": "Certainly. No technical or coding experience is required, and we carry out every step together in the room."
+   },
+   {
+    "q": "Some of us already use ChatGPT. What will this add?",
+    "a": "You move from occasional questions to professional use: prompt engineering, building your own assistant, connecting tools and automating tasks, with a focus on Claude and Copilot."
+   },
+   {
+    "q": "Will participants practice, or only listen?",
+    "a": "The program is fully applied. Each participant works on a project from their own job."
+   },
+   {
+    "q": "Do we need paid subscriptions to the tools?",
+    "a": "Before the program we explain where the free version is enough, when a paid subscription is useful, and what needs preparing in company accounts."
+   },
+   {
+    "q": "What about the confidentiality of our data?",
+    "a": "We train on sample or non-sensitive data, and we explain privacy settings and the rules for using these tools safely inside a company."
+   },
+   {
+    "q": "Is the certificate accredited?",
+    "a": "Yes. Each participant receives a completion certificate with CPD UK accreditation from the United Kingdom, which can be added to a CV and LinkedIn profile."
+   },
+   {
+    "q": "What happens after the program ends?",
+    "a": "Participants receive the AI Package with 200+ prompts and ready templates, and join the Relevancy AI Community to follow updates and ask questions."
+   }
+  ]
+ },
+ {
+  "slug": "ai-filmmaking-animation",
+  "name": "Filmmaking with AI",
+  "published": true,
+  "icon": "film",
+  "tagline": "From an idea in your head to a finished short film: script, characters, dialogue, directing and editing, cinematic or animated.",
+  "h1": "AI Filmmaking and Animation",
+  "lead": "From an idea in your head to a finished short film: script, characters, dialogue, directing and editing. A practical program in which you produce your own film, cinematic or animated, with the strongest AI video tools available.",
+  "seoTitle": "AI Filmmaking and Animation Course | Relevancy Academy",
+  "seoDesc": "Make a complete short film with AI: script, consistent characters, directing, voice and editing. A hands-on course in Amman, with Arabic voice tools.",
+  "structure": "5 sessions, one finished short film",
+  "intake": "Dates on request",
+  "facts": [
+   {
+    "label": "Level",
+    "value": "No filming, editing or design experience needed"
+   },
+   {
+    "label": "Format",
+    "value": "In person in Amman, in a small group. On-site for teams in Jordan, Saudi Arabia, Qatar and the UAE"
+   },
+   {
+    "label": "Structure",
+    "value": "Five sessions, one stage of your film in each"
+   },
+   {
+    "label": "You leave with",
+    "value": "A finished short film, a character library and 100 film prompts"
+   },
+   {
+    "label": "Certificate",
+    "value": "CPD UK accredited certificate of completion"
+   },
+   {
+    "label": "Bring",
+    "value": "A laptop with a good internet connection"
+   }
+  ],
+  "trainers": [
+   "abdallah-battah"
+  ],
+  "photo": {
+   "src": "/assets/img/digital-marketing-graduates-the-office.jpg",
+   "alt": "Course graduates at The Office, Amman"
+  },
+  "sections": [
+   {
+    "heading": "This is a filmmaking course, not a tools course",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You no longer need a studio, a camera or a full production crew to tell your story. You need a good idea, and the knowledge to direct the right tools.\n\nMost people who try AI video tools end up with a handful of beautiful, unrelated clips. They never arrive at a film. The difference is craft: a story that holds together, characters whose faces stay the same from shot to shot, dialogue that convinces, and a directing language that leads the viewer from the first frame to the last. This course joins the fundamentals of filmmaking with the power of the new tools.\n\nYou work on one short film throughout, in the genre you choose, and screen it in the final session. Each session completes one stage of that film, so by the time you reach the edit you already have a script, a cast of characters, generated scenes and a soundtrack waiting to be assembled."
+     }
+    ]
+   },
+   {
+    "heading": "The production path you will master",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Seven stages, in the order a film is made:"
+     },
+     {
+      "type": "tags",
+      "text": "1. Idea\n2. Script\n3. Characters\n4. Shots and scenes\n5. Motion and camera\n6. Dialogue and sound\n7. Editing and publishing"
+     }
+    ]
+   },
+   {
+    "heading": "Who this course is for",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Content creators | To produce stories, short films and digital series for YouTube, Reels and TikTok.\nMarketers and agencies | To produce story-led ads and video campaigns at a fraction of the usual cost and time.\nWriters and storytellers | To turn scripts and ideas into visual work without a production team.\nTeachers and hobbyists | To make educational cartoons, children's stories and personal creative projects."
+     }
+    ]
+   },
+   {
+    "heading": "The journey of the film, session by session",
+    "blocks": [
+     {
+      "type": "modules",
+      "text": "Story and screenwriting | Story structure: the three acts, the turning point, the climax and an ending that lands. Writing a short film script with the help of Claude and Gemini, from idea to full text. Breaking the script into scenes and shots, with a shot list and storyboard ready for production. | Write your film's script and complete its shot list.\nCharacter design and consistency | Creating a complete character: features, background, motives, and a way of speaking and moving. Realistic cinematic characters compared with 2D and 3D cartoon characters. Keeping a character's features stable across every shot, and building a reference character sheet. | Design your main characters and build a character sheet for each one.\nDirecting and scene generation | The language of the camera: shot sizes, angles, camera movement, lighting and color according to genre. Turning images into video and directing motion with Higgsfield, Kling and Runway. Structuring a cinematic prompt so that shots come out consistent, in place of random results. | Generate the key scenes of your film from your storyboard.\nDialogue, voice and sound | Writing natural dialogue that serves the character and the scene, in formal Arabic or a local dialect. Designing character voices with ElevenLabs, and with Moknah for Arabic voices, and syncing lips with HeyGen. Sound effects, score, and building the right atmosphere for each scene. | Record and sync the dialogue, then add effects and music to two scenes.\nEditing and final cut | Editing rhythm, transitions, color correction and on-screen subtitles. Assembling the film and exporting it in the sizes YouTube and short-form platforms need. The graduation project: participants' films are screened and discussed, with direct directing notes. | Finish your film and screen it for the group."
+     }
+    ]
+   },
+   {
+    "heading": "Every genre has its own language",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "A horror film is not made with the same approach as a romance. You will learn how rhythm, lighting, color, sound and dialogue change with the genre, and apply each to a scene yourself. In every genre you work on a short practice scene, then choose the one that suits your final film."
+     },
+     {
+      "type": "cards",
+      "text": "Horror | Building tension and suspense before the shock. Low light, shadows and unsettling camera angles. Silence and sound effects used as instruments of fear.\nRomance | Close shots that catch feeling and glances. Warm colors and soft light. Dialogue of few words and deep meaning, with music leading the emotion.\nSocial drama | Real stories close to the Arab viewer. Characters with inner conflict and hard choices. Truthful places, dialect and everyday detail.\nStorytelling | The narrator, voice-over and children's stories. Educational cartoons and brand stories. Turning a true story or an idea into a series of episodes."
+     },
+     {
+      "type": "table",
+      "text": " | Horror | Romance | Social drama | Storytelling\nRhythm | Slow, then shocking | Calm and flowing | Realistic and balanced | Led by the narrator\nLighting | Low, with hard shadows | Soft and warm | Natural | Follows the tale\nColor | Cold and dark | Gold and rose | Neutral and earthy | Bright for cartoons\nSound | Silence and effects | Emotional music | Sounds of the place | Voice-over"
+     }
+    ]
+   },
+   {
+    "heading": "A full production studio in your browser",
+    "blocks": [
+     {
+      "type": "table",
+      "text": "Tool | Role | What you use it for\nClaude | Story and script | Developing the idea, writing script and dialogue, breaking it into scenes and shots\nGemini | Research and generation | Researching and developing ideas, generating images and video within Google's tools\nHiggsfield | Cinematic shots | Cinematic camera moves and character consistency across scenes\nKling | Animating scenes | Turning images into video with realistic motion and fine detail\nRunway | Video and editing | Generating video, adjusting shots and post-production tools\nHeyGen | Talking characters | Characters that speak with accurate lip sync, and video dubbing\nElevenLabs | Voices and effects | Designing character voices, narration and sound effects\nMoknah | Arabic voices | Natural Arabic voice-over suited to local content"
+     },
+     {
+      "type": "p",
+      "text": "Tool subscriptions are not part of the course. In the first session we explain which subscriptions are necessary and which you can skip or use in their free version."
+     }
+    ]
+   },
+   {
+    "heading": "What you carry with you at the end",
+    "blocks": [
+     {
+      "type": "ul",
+      "text": "A finished short film that you produced, ready to publish.\nA library of characters with stable features that you can reuse.\nA production workflow you can repeat for every new project.\n100 ready prompts for films, tested and organized: character building, shot sizes and camera moves, lighting and mood for each genre, cartoon scenes, and script and dialogue writing. They save you weeks of trial and error."
+     }
+    ]
+   },
+   {
+    "heading": "Why this course is different",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Small groups | Places are limited so that every participant's project receives individual follow-up.\nPractice in every session | You leave each session with a completed part of your film.\nCraft before tools | The principles of narrative and directing do not change when the tools do.\nA tangible result | A short film ready to publish at the end of the program."
+     },
+     {
+      "type": "p",
+      "text": "The course is led by Abdallah Battah, Digital Marketing and AI Trainer and Consultant, using an applied method built on real projects."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do I need previous experience in filming or editing?",
+    "a": "No. We start from the basics, and the tools handle most of the technical side."
+   },
+   {
+    "q": "Do I need a powerful computer?",
+    "a": "No. Most of the tools run in the browser. A laptop with a good internet connection is enough."
+   },
+   {
+    "q": "Are tool subscriptions included?",
+    "a": "No. We guide you to the minimum you need and to free alternatives where they exist."
+   },
+   {
+    "q": "Can I make an animated film, or only realistic ones?",
+    "a": "Either. The course covers realistic cinematic characters and 2D and 3D cartoon styles, and you choose the style of your final film."
+   },
+   {
+    "q": "Will the film be in Arabic?",
+    "a": "It can be. We cover dialogue in formal Arabic and local dialects, with Arabic voice tools included in the toolkit."
+   },
+   {
+    "q": "Can marketing teams use this for advertising?",
+    "a": "Yes. The same production path is used for story-led ads and brand films, and agencies and marketers are among the people the course is designed for."
+   }
+  ]
+ },
+ {
+  "slug": "agentic-ai-automation",
+  "name": "Agentic AI and Automation",
+  "published": true,
+  "icon": "agent",
+  "tagline": "Design AI agents and automated workflows that take recurring work off your team's desk, with the right checks in place.",
+  "h1": "Agentic AI and Automation",
+  "lead": "Chat assistants answer questions. Agents and automations finish tasks. This course teaches you to tell the two apart, choose the right one for each job, and build working examples from your own recurring work.",
+  "seoTitle": "Agentic AI and Automation Course | Relevancy Academy",
+  "seoDesc": "Build AI agents and automated workflows without coding. Hands-on course in Jordan and the Gulf using Claude, Copilot, Zapier and Make.com.",
+  "structure": "7 modules with a working automation",
+  "intake": "Dates on request",
+  "facts": [
+   {
+    "label": "Level",
+    "value": "Comfortable with everyday AI tools. No coding needed"
+   },
+   {
+    "label": "Format",
+    "value": "In person in Amman, online or hybrid. On-site for teams in Jordan, Saudi Arabia, Qatar and the UAE"
+   },
+   {
+    "label": "Approach",
+    "value": "80% hands-on, built on your own workflows"
+   },
+   {
+    "label": "You leave with",
+    "value": "A working automation and an agent for a real task"
+   },
+   {
+    "label": "Certificate",
+    "value": "CPD UK accredited certificate of completion"
+   },
+   {
+    "label": "Language",
+    "value": "Arabic, with English technical terms"
+   }
+  ],
+  "trainers": [
+   "sarah-jood",
+   "abdallah-battah"
+  ],
+  "photo": {
+   "src": "/assets/img/corporate-team-training.jpg",
+   "alt": "On-site training for a company team"
+  },
+  "sections": [
+   {
+    "heading": "From asking AI questions to handing it work",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Most teams have reached the same point with AI. People use a chat assistant to draft an email or summarize a document, and the benefit stops there. The report still gets assembled by hand every Monday. Leads still wait in an inbox until someone copies them into the CRM. The proposal still starts from last quarter's file.\n\nAgentic AI and automation address that gap. An automation moves information between tools along a fixed path whenever a trigger fires. An agent goes further: it is given a goal and a set of tools, and it works out the steps, checking its own results along the way. Used well, the two together remove hours of repetitive work each week. Used carelessly, they send wrong emails quickly.\n\nAt Relevancy Agency we build these systems for our own operations and for clients, and this course passes on the method we follow. It is deliberately practical. You bring recurring tasks from your job, and you leave with at least one of them running without you."
+     }
+    ]
+   },
+   {
+    "heading": "Who this course is for",
+    "blocks": [
+     {
+      "type": "cards",
+      "text": "Marketing teams | Reporting, content production, audits and competitor research that repeat on a schedule.\nOperations and administration | Data entry, approvals, scheduling, follow-ups and document preparation.\nSales and account teams | Lead routing, proposal drafting, meeting notes and CRM updates.\nManagers and business owners | You want to know what is realistic to automate, what it costs, and how to keep control."
+     },
+     {
+      "type": "p",
+      "text": "You do not need to write code. You do need to be comfortable using AI assistants for everyday tasks. If you are starting from zero, our AI for Business course is the better first step."
+     }
+    ]
+   },
+   {
+    "heading": "Models, automations and agents: knowing which to use",
+    "blocks": [
+     {
+      "type": "table",
+      "text": " | Chat assistant | Automation | AI agent\nWhat it does | Responds to a prompt | Follows fixed steps after a trigger | Pursues a goal using tools, deciding the steps\nBest for | One-off thinking and drafting | Predictable, repeated tasks | Tasks that vary and need judgment\nExample | Summarize this report | New form entry goes to the sheet, the CRM and a welcome email | Research five competitors, compare prices and draft the brief\nMain risk | Unchecked answers | Breaks silently when an input changes | Acts on a wrong assumption"
+     },
+     {
+      "type": "p",
+      "text": "Choosing correctly is half the skill. Many tasks that people want an agent for are better served by a simple automation, and some should stay with a person."
+     }
+    ]
+   },
+   {
+    "heading": "Course modules",
+    "blocks": [
+     {
+      "type": "modules",
+      "text": "How agents and automations work | Models, context, tools and memory in plain language. Triggers, actions and conditions. What today's systems do reliably, what they do badly, and how to recognize the difference before you build. | Sort ten tasks from your own week into four groups: keep manual, assist with chat, automate, or give to an agent.\nMapping a workflow worth automating | Writing down a process step by step: inputs, decisions, outputs and exceptions. Estimating the time it takes today and what a mistake would cost. Picking a first project that is valuable and safe. | Document one recurring workflow fully and mark the steps a machine can take.\nNo-code automation with Zapier and Make.com | Connecting forms, spreadsheets, email, calendars, CRMs and messaging tools. Filters, branches, formatting and error handling. Adding an AI step inside an automation to classify, summarize or draft. | Build a working automation that captures an inquiry, enriches it with AI and notifies the right person.\nAssistants that know your business | Claude Projects, Custom GPTs and Copilot agents. Writing instructions that hold up, loading the right knowledge, and setting the tone. Testing an assistant against hard cases before colleagues rely on it. | Build a team assistant with your guidelines and test it with ten real requests.\nAgents that use tools | Giving an agent access to files, search, spreadsheets and business apps through connectors. Multi-step tasks, planning and self-checking. Scheduled agents that run a task every morning or every week. | Set up an agent that completes a multi-step research or reporting task and returns a finished document.\nGuardrails, privacy and cost | Human approval points, limits on what an agent may change, logging and review. Handling company and customer data responsibly, including what should never be pasted into a tool. Estimating running costs and measuring time saved. | Add approval steps and a test checklist to what you have built.\nFinal project: a task that runs without you | You complete one automation or agent for a real task from your job, document it so a colleague can maintain it, and present it with the time it saves. | Demonstrate your workflow live and hand over its one-page guide."
+     }
+    ]
+   },
+   {
+    "heading": "Workflows participants commonly build",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "These are the recurring tasks marketing and business teams bring most often. They are examples, and your project will come from your own work."
+     },
+     {
+      "type": "ul",
+      "text": "Automated reporting and dashboards: data collected from several sources and a written summary delivered on schedule.\nAI-assisted content and ad copy: a brief goes in, and drafts in the brand's voice come out for review.\nCampaign and SEO audits: a checklist run against an account or a website, with findings ranked.\nCompetitor and market research: sources gathered, compared and turned into a short brief.\nClient proposal drafting: a first version assembled from the brief, past proposals and a pricing structure.\nMeeting follow-up: minutes turned into tasks with owners and reminders."
+     }
+    ]
+   },
+   {
+    "heading": "Keeping people in control",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The most useful systems we have built share one feature: a person approves anything that leaves the company or changes something important. An agent may prepare the client email, and a human sends it. An automation may draft the invoice, and finance releases it.\n\nThe course treats this as a design question from the start. For every workflow you build, you will decide where a person must check, what the system is allowed to touch, and how you will know when it has gone wrong. This is also what makes managers comfortable approving automation in the first place."
+     }
+    ]
+   },
+   {
+    "heading": "What you take away",
+    "blocks": [
+     {
+      "type": "ul",
+      "text": "At least one automation running on a real task.\nA team assistant or agent configured with your own guidelines.\nA method for documenting and scoring workflows, so you can choose the next project yourself.\nA guardrails and testing checklist to apply before anything goes live.\nTemplates and prompts from the Relevancy team for common business workflows."
+     }
+    ]
+   },
+   {
+    "heading": "Tools you will work with",
+    "blocks": [
+     {
+      "type": "tags",
+      "text": "Claude\nMicrosoft Copilot\nChatGPT\nGemini\nZapier\nMake.com\nGoogle Workspace\nMicrosoft 365\nLooker Studio"
+     },
+     {
+      "type": "p",
+      "text": "Before the course we confirm which accounts and plans you need. Much of the practice works on free tiers, and we point out where a paid plan becomes worthwhile."
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between an AI agent and an automation?",
+    "a": "An automation follows fixed steps whenever a trigger fires. An agent is given a goal and tools, and decides the steps itself. The course teaches both, and how to choose between them for a given task."
+   },
+   {
+    "q": "Do I need to know how to code?",
+    "a": "No. Everything is built with no-code tools and natural-language instructions. Basic comfort with spreadsheets and AI assistants is enough."
+   },
+   {
+    "q": "Is this course right for beginners in AI?",
+    "a": "It suits people who already use AI assistants for everyday work. If you are new to AI, start with our AI for Business course and move on to this one afterwards."
+   },
+   {
+    "q": "Which tools does the course use?",
+    "a": "Claude, Microsoft Copilot, ChatGPT and Gemini for assistants and agents, and Zapier and Make.com for automation, connected to the office tools your team already uses."
+   },
+   {
+    "q": "Is it safe to connect AI to our company data?",
+    "a": "It can be, with the right setup. A full module covers approval steps, access limits, privacy settings and what data should stay out of these tools. During training we use sample or non-sensitive data."
+   },
+   {
+    "q": "Can you build the course around our company's processes?",
+    "a": "Yes. For company teams we collect your recurring workflows in advance and use them as the exercises, so the team finishes with automations it will keep using."
+   }
+  ]
+ }
+]
