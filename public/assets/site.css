@@ -583,3 +583,16 @@ body.has-net { background: transparent; }
 .js .reveal-soft { opacity: 0; transform: translateY(18px); }
 .js .reveal-soft.in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .has-net main > :first-child { animation: none; } .js .reveal-soft { opacity: 1; transform: none; } }
+
+/* ---------- Phone refinements ---------- */
+@media (max-width: 1080px) {
+  .mega .mega-grid, .mega .mega-about { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .btn-row { gap: 10px; }
+  .btn-row .btn { flex: 1 1 100%; justify-content: center; }
+  .chips li { font-size: .88rem; }
+  .th-loc { align-items: flex-start; }
+  .course-row, .cal-row .btn { width: 100%; }
+  .done .btn-row .btn { flex: 1 1 100%; }
+}
