@@ -4,6 +4,11 @@
   "private": true,
   "description": "Relevancy Academy website with a built-in CMS and admin panel. No dependencies.",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

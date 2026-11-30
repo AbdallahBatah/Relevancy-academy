@@ -5,6 +5,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const store = require('./lib/store');
 const createRenderer = require('./lib/render');
 
@@ -31,10 +32,17 @@ function limited(key, max, windowMs) {
   if (list.length >= max) { hits.set(key, list); return true; }
   list.push(now); hits.set(key, list); return false;
 }
+const SECURITY = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()' };
 function send(res, status, body, headers = {}) {
-  const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body));
-  res.writeHead(status, Object.assign({ 'Content-Length': buf.length, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }, headers));
-  res.end(buf);
+  let buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body));
+  const req = res._req, type = headers['Content-Type'] || '';
+  const extra = {};
+  if (req && req.headers['x-forwarded-proto'] === 'https') extra['Strict-Transport-Security'] = 'max-age=31536000';
+  if (req && buf.length > 1024 && /\bgzip\b/.test(req.headers['accept-encoding'] || '') && /^(text\/|application\/(json|xml)|image\/svg)/.test(type)) {
+    buf = zlib.gzipSync(buf); extra['Content-Encoding'] = 'gzip'; extra.Vary = 'Accept-Encoding';
+  }
+  res.writeHead(status, Object.assign({ 'Content-Length': buf.length }, SECURITY, extra, headers));
+  if (req && req.method === 'HEAD') res.end(); else res.end(buf);
 }
 const html = (res, status, body, extra) => send(res, status, body, Object.assign({ 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache' }, extra));
 const json = (res, status, obj) => send(res, status, JSON.stringify(obj), { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
@@ -137,7 +145,7 @@ async function adminApi(req, res, url, s) {
 
   if (p === '/state' && m === 'GET') {
     const leads = store.get('leads');
-    return json(res, 200, { user: s.user, csrf: s.csrf, storage: store.backend.name, updatedAt: store.get('meta').updatedAt, settings: store.get('settings'), pages: store.get('pages'), courses: store.get('courses'),
+    return json(res, 200, { user: s.user, csrf: s.csrf, host: req.headers.host, storage: store.backend.name, updatedAt: store.get('meta').updatedAt, settings: store.get('settings'), pages: store.get('pages'), courses: store.get('courses'),
       trainers: store.get('trainers'), clients: store.get('clients'), media: store.get('media'), seo: R.index(), words: Object.fromEntries(store.get('courses').map((c) => [c.slug, R.wordCount(c.sections)])),
       leadStats: { total: leads.length, fresh: leads.filter((l) => l.status === 'new').length } });
   }
@@ -206,11 +214,11 @@ async function adminApi(req, res, url, s) {
 
 /* ---------- public lead capture ---------- */
 async function createLead(req, res) {
-  if (limited('lead:' + ip(req), 8, 3600 * 1000)) return json(res, 429, { error: 'Too many requests. Try again later.' });
+  if (limited('lead:' + ip(req), 8, 3600 * 1000) || limited('lead:all', 400, 3600 * 1000)) return json(res, 429, { error: 'Too many requests. Try again later.' });
   const b = await readJson(req, 40000);
   if (b.website) return json(res, 200, { ok: true });           // honeypot: bots fill this hidden field
   const fields = {};
-  Object.keys(b).slice(0, 30).forEach((k) => { if (!k.startsWith('_') && k !== 'website' && typeof b[k] === 'string' && b[k].trim()) fields[String(k).slice(0, 40)] = b[k].trim().slice(0, 3000); });
+  Object.keys(b).slice(0, 30).forEach((k) => { if (!k.startsWith('_') && k !== 'website' && k !== 'constructor' && k !== 'prototype' && typeof b[k] === 'string' && b[k].trim()) fields[String(k).slice(0, 40)] = b[k].trim().slice(0, 3000); });
   if (!fields.name || !(fields.email || fields.phone)) return json(res, 400, { error: 'Name and a contact detail are required.' });
   if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return json(res, 400, { error: 'The email address is not valid.' });
   const lead = { id: rand(8), type: b._type === 'contact' ? 'contact' : 'register', status: 'new', createdAt: new Date().toISOString(), page: String(b._page || '').slice(0, 200), fields, notes: '' };
@@ -223,7 +231,8 @@ async function createLead(req, res) {
 /* ---------- router ---------- */
 async function handle(req, res) {
   const url = new URL(req.url, 'http://localhost');
-  let p = decodeURIComponent(url.pathname);
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, 'Bad request'); }
   const m = req.method;
 
   if (p.startsWith('/assets/')) return serveFile(res, PUBLIC_DIR, p, 'public, max-age=3600') || html(res, 404, R.notFound());
@@ -236,12 +245,13 @@ async function handle(req, res) {
   if (p === '/api/leads' && m === 'POST') return createLead(req, res);
 
   if (p === '/admin' || p.startsWith('/admin/')) {
-    res.setHeader('X-Frame-Options', 'SAMEORIGIN'); res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'");
     if (p.startsWith('/admin/assets/')) return serveFile(res, ADMIN_DIR, p.replace('/admin/assets', ''), 'no-cache') || send(res, 404, 'Not found');
     const noUsers = store.get('users').length === 0, s = session(req);
     if (p === '/admin/setup' && m === 'POST') {
       if (!noUsers) return redirect(res, '/admin');
-      if (limited('setup:' + ip(req), 10, 900000)) return html(res, 429, setupPage('Too many attempts. Wait 15 minutes.'));
+      if (limited('setup:' + ip(req), 10, 900000) || limited('setup:all', 30, 900000)) return html(res, 429, setupPage('Too many attempts. Wait 15 minutes.'));
       const f = await readForm(req);
       if (!setupCode || f.code !== setupCode) return html(res, 400, setupPage('The setup code is not correct. Check the server console.'));
       if (!/^[A-Za-z0-9._-]{3,40}$/.test(f.username || '') || String(f.password || '').length < 10) return html(res, 400, setupPage('Use a username of 3 or more letters or numbers and a password of 10 or more characters.'));
@@ -252,8 +262,11 @@ async function handle(req, res) {
     if (p === '/admin/login' && m === 'POST') {
       if (limited('login:' + ip(req), 6, 900000)) return html(res, 429, loginPage('Too many attempts. Wait 15 minutes and try again.'));
       const f = await readForm(req), u = store.get('users').find((x) => x.username === f.username);
-      if (!u || !checkPassword(u, f.password)) return html(res, 401, loginPage('The username or password is not correct.'));
-      hits.delete('login:' + ip(req)); startSession(req, res, u.username);
+      // the per-account limit holds even when an attacker rotates addresses
+      if (limited('login-user:' + String(f.username || '').toLowerCase().slice(0, 60), 12, 900000)) return html(res, 429, loginPage('Too many attempts for this account. Wait 15 minutes and try again.'));
+      const ok = u ? checkPassword(u, f.password) : (crypto.scryptSync(String(f.password || ''), 'no-such-user-salt', 64), false);
+      if (!ok) return html(res, 401, loginPage('The username or password is not correct.'));
+      hits.delete('login:' + ip(req)); hits.delete('login-user:' + u.username.toLowerCase()); startSession(req, res, u.username);
       return redirect(res, '/admin');
     }
     if (p === '/admin/logout' && m === 'POST') {
@@ -278,7 +291,7 @@ async function handle(req, res) {
   if (p === '/llms.txt') return send(res, 200, R.llms(), { 'Content-Type': MIME['.txt'], 'Cache-Control': 'no-cache' });
   if (p === '/favicon.ico') return redirect(res, '/assets/img/favicon.svg', 301);
 
-  const simple = { '/': R.home, '/courses': R.courses, '/about': R.about, '/trainers': R.trainers, '/clients': R.clients, '/training-calendar': R.calendar, '/register': R.register, '/contact': R.contact };
+  const simple = { '/': R.home, '/courses': R.courses, '/about': R.about, '/trainers': R.trainers, '/clients': R.clients, '/training-calendar': R.calendar, '/register': R.register, '/contact': R.contact, '/privacy': R.privacy };
   if (simple[p]) return html(res, 200, simple[p]());
   const one = p.match(/^\/(courses|trainers)\/([a-z0-9-]+)$/);
   const page = one ? (one[1] === 'courses' ? R.course(one[2]) : R.trainer(one[2])) : null;
@@ -293,16 +306,24 @@ async function main() {
       await store.set('users', [Object.assign({ username: process.env.ADMIN_USER, createdAt: new Date().toISOString() }, hashPassword(process.env.ADMIN_PASSWORD))]);
       console.log('Admin account created from ADMIN_USER / ADMIN_PASSWORD.');
     } else {
-      setupCode = rand(4);
+      setupCode = rand(8);
       console.log('\n  First run: open /admin and enter this setup code to create the admin account:  ' + setupCode + '\n');
     }
   }
   const server = http.createServer((req, res) => {
+    res._req = req;
     handle(req, res).catch((err) => {
       if (!err.status) console.error(err);
       if (!res.headersSent) json(res, err.status || 500, { error: err.status ? err.message : 'Something went wrong on the server.' });
     });
   });
+  // forget expired sessions and old rate-limit entries
+  setInterval(() => {
+    const now = Date.now();
+    sessions.forEach((v, k) => { if (v.expires < now) sessions.delete(k); });
+    hits.forEach((v, k) => { if (!v.length || now - v[v.length - 1] > 3600 * 1000) hits.delete(k); });
+  }, 10 * 60 * 1000).unref();
+  process.on('unhandledRejection', (err) => console.error('Unhandled error:', err));
   server.listen(PORT, '0.0.0.0', () => console.log(`Relevancy Academy is running on port ${PORT} (storage: ${store.backend.name})`));
   return server;
 }

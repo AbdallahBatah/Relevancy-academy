@@ -582,5 +582,71 @@
     "a": "The registration form is faster for that. It asks for the course and format so we can reply with the right intake details."
    }
   ]
+ },
+ "privacy": {
+  "seoTitle": "Privacy Policy | Relevancy Academy",
+  "seoDesc": "How Relevancy Academy collects, uses and stores the information you send through its website forms, and how to ask for your details to be corrected or deleted.",
+  "h1": "Privacy policy",
+  "lead": "How Relevancy Academy collects and uses the information you send through this website.",
+  "sections": [
+   {
+    "heading": "What we collect",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "When you register for a course or send us a message, we collect the details you type into the form: your name, email address, phone number, country and city, the course you are interested in, your company and job title if you add them, and your message.\n\nWe do not ask for payment details on this website."
+     }
+    ]
+   },
+   {
+    "heading": "How we use it",
+    "blocks": [
+     {
+      "type": "ul",
+      "text": "To reply to your request and send you the details of the next intake.\nTo plan and deliver the training you asked about.\nTo keep a record of your registration or inquiry."
+     },
+     {
+      "type": "p",
+      "text": "We do not sell your information."
+     }
+    ]
+   },
+   {
+    "heading": "Where it is stored and who sees it",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Form submissions are stored in the Academy's website system and are visible only to authorized Relevancy staff. We may pass your details to the tools we use to manage inquiries, such as email or a customer relationship system."
+     }
+    ]
+   },
+   {
+    "heading": "Cookies and other services",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "The website loads its fonts from Google Fonts. If we use analytics or advertising tags to measure visits, those services may set cookies in your browser."
+     }
+    ]
+   },
+   {
+    "heading": "Your choices",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "You can ask us to correct or delete the information you sent by writing to {{email}}."
+     }
+    ]
+   },
+   {
+    "heading": "Contact",
+    "blocks": [
+     {
+      "type": "p",
+      "text": "Relevancy Academy, {{address}}. Email {{email}}, phone {{phone}}.\n\nLast updated: November 2026."
+     }
+    ]
+   }
+  ]
  }
 }

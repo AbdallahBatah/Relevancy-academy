@@ -211,6 +211,7 @@
       { title: 'How scheduling works', fields: [{ k: 'stepsHeading', label: 'Heading' }, cardsList('steps', 'Steps')] }, { title: 'Company teams', fields: [{ k: 'teamHeading', label: 'Heading' }, { k: 'teamLead', label: 'Text', type: 'textarea', rows: 4 }, { k: 'teamPhoto', label: 'Photo', type: 'photo' }] }, faqGroup, SEO] },
     register: { name: 'Register', path: '/register', groups: [HERO, faqGroup, SEO] },
     contact: { name: 'Contact', path: '/contact', groups: [HERO, faqGroup, SEO] },
+    privacy: { name: 'Privacy policy', path: '/privacy', groups: [HERO, { title: 'Policy text', note: 'Have this text reviewed against the privacy laws of the countries you serve before launch.', fields: [SECTIONS] }, SEO] },
     shared: { name: 'Shared sections', path: null, groups: [
       { title: 'What makes us different', note: 'Used on Home, Courses, About and Trainers.', fields: [{ k: 'diffHeading', label: 'Heading' }, { k: 'diffLead', label: 'Intro' }, cardsList('diff', 'Strengths', true)] },
       { title: 'Countries', note: 'Used on Home, About and the Training Calendar.', fields: [{ k: 'placesHeading', label: 'Heading' }, { k: 'placesLead', label: 'Intro' }, cardsList('places', 'Country cards')] },
@@ -253,6 +254,8 @@
       h('a', { class: 'stat', href: '#courses' }, h('b', { text: String(S.courses.length) }), 'Courses'), h('a', { class: 'stat', href: '#trainers' }, h('b', { text: String(S.trainers.length) }), 'Trainers'),
       h('a', { class: 'stat', href: '#clients' }, h('b', { text: String(S.clients.length) }), 'Client logos')),
       S.settings.noindex ? h('p', { class: 'notice', text: 'The website is hidden from search engines. Turn this off under Settings when you are ready to launch.' }) : null,
+      !/^(localhost|127\.)/.test(location.hostname) && String(S.settings.baseUrl).replace(/^https?:\/\//, '').replace(/\/$/, '') !== location.host ? h('p', { class: 'notice', text: 'The website address in Settings (' + S.settings.baseUrl + ') does not match the address you are using now (' + location.host + '). Canonical links, the sitemap and llms.txt use the address in Settings, so set it to your live domain before launch.' }) : null,
+      location.protocol !== 'https:' && !/^(localhost|127\.)/.test(location.hostname) ? h('p', { class: 'notice', text: 'This admin panel is open over an unencrypted connection. Use https so your password and leads are protected in transit.' }) : null,
       h('section', { class: 'card' }, h('h2', { text: 'Site status' }), h('dl', { class: 'kv' },
         h('dt', { text: 'Website address' }), h('dd', { text: S.settings.baseUrl }), h('dt', { text: 'Last content change' }), h('dd', { text: fmt(S.updatedAt) }),
         h('dt', { text: 'Storage' }), h('dd', { text: S.storage === 'replit-kv' ? 'Replit database' : 'Files on this server (data folder)' }), h('dt', { text: 'Signed in as' }), h('dd', { text: S.user }))),

@@ -596,3 +596,5 @@ body.has-net { background: transparent; }
   .course-row, .cal-row .btn { width: 100%; }
   .done .btn-row .btn { flex: 1 1 100%; }
 }
+.foot-base a { text-decoration: underline; margin-left: 10px; }
+.check a { text-decoration-color: var(--crimson); }

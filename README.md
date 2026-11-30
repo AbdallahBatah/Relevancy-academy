@@ -45,6 +45,26 @@ The first start copies the starting content from `seed/` into storage. After tha
 1. In **Settings**, set **Website address** to the live domain. Canonical links, the sitemap and `llms.txt` use it.
 2. Serve the site over HTTPS. Session cookies are marked secure when the host forwards `x-forwarded-proto: https`.
 3. Download a backup from **Account and backup** on a regular schedule.
+4. Review the text of the **Privacy policy** page (Pages > Privacy policy) against the privacy laws of the countries you serve.
+5. Use a long, unique admin password and do not share the account.
+
+## Security
+
+- Passwords are stored as salted scrypt hashes. Sign-in is rate limited per address and per account.
+- The session cookie is `HttpOnly` and `SameSite=Lax`, and `Secure` behind HTTPS. Every admin change needs a CSRF token.
+- The admin panel is served with a strict Content-Security-Policy and is excluded from search engines.
+- All CMS text is escaped on output. Links typed in the CMS are limited to web, mail and phone addresses. The only raw HTML is the tracking-code field in Settings, which is why admin access must stay limited to people you trust.
+- Uploads are accepted only when the file content is a real PNG, JPG, WebP, GIF or AVIF image (SVG is not accepted), up to 8 MB.
+- Public forms have a spam honeypot, size limits and rate limits. Leads are never served publicly.
+- Rate limits use the visitor address reported by the host's proxy (`x-forwarded-for`). Run the app behind your host's HTTPS proxy, not directly on the open internet.
+
+## Tests
+
+```
+npm test
+```
+
+Starts the app on a temporary data folder and runs 53 checks: every page in the sitemap, redirects, security headers, lead validation, admin protection and that a change in the admin panel shows on the website.
 
 ## Structure
 
@@ -55,4 +75,5 @@ lib/render.js      public page templates, sitemap, robots, llms.txt
 admin/             admin panel (plain HTML, CSS and JavaScript)
 public/assets/     website CSS, JavaScript and images
 seed/              starting content
+tests/smoke.js     automated checks (npm test)
 ```
